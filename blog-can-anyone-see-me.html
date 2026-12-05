@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sheffield is 75% off on Kindle from December 10 to 14, an honest look at my sales numbers for 2026, and a few ways to help this Christmas.">
+  <title>Can Anyone See Me? — Charles Whitham</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #c9a84c; --gold-light: #e8c97a; --dark: #0a0a0a; --dark-2: #111111;
+      --dark-3: #1a1a1a; --text: #e8e0d0; --text-muted: #9a9080;
+      --border: rgba(201,168,76,0.2); --border-solid: rgba(201,168,76,0.35); --nav-height: 68px;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--text); font-family: 'Crimson Pro', Georgia, serif; font-size: 20px; line-height: 1.85; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 999; height: var(--nav-height); background: rgba(10,10,10,0.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; }
+    .nav-logo { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+    .nav-back { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); transition: color 0.2s; }
+    .nav-back:hover { color: var(--gold); }
+    .article-header { padding-top: calc(var(--nav-height) + 5rem); padding-bottom: 4rem; background: var(--dark-2); border-bottom: 1px solid var(--border); }
+    .article-header-inner { max-width: 780px; margin: 0 auto; padding: 0 3rem; }
+    .article-label { font-family: 'Rajdhani', sans-serif; font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .article-title { font-family: 'Cormorant Garamond', serif; font-size: 58px; font-weight: 700; line-height: 1.05; color: var(--text); margin-bottom: 1.5rem; }
+    .article-subtitle { font-size: 22px; color: #b8b0a0; font-style: italic; line-height: 1.7; margin-bottom: 2rem; }
+    .article-meta { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .article-date, .article-author { font-family: 'Rajdhani', sans-serif; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-muted); }
+    .article-divider { width: 1px; height: 14px; background: var(--border-solid); }
+    .article-body { padding: 5rem 0 7rem; }
+    .article-body-inner { max-width: 780px; margin: 0 auto; padding: 0 3rem; }
+    .article-body p { margin-bottom: 1.75rem; color: #c8c0b0; }
+    .article-body p a { color: var(--gold); border-bottom: 1px solid var(--border-solid); transition: color 0.2s, border-color 0.2s; overflow-wrap: anywhere; }
+    .article-body p a:hover { color: var(--gold-light); border-color: var(--gold-light); }
+    .article-body h2 { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; color: var(--text); line-height: 1.15; margin-top: 3.5rem; margin-bottom: 1.5rem; border-top: 1px solid var(--border); padding-top: 2.5rem; }
+    .article-body .lead { font-size: 22px; color: #d8d0c0; font-style: italic; line-height: 1.75; margin-bottom: 2.5rem; }
+    .article-body .signature { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: var(--gold); margin-top: 2.5rem; }
+    figure { margin: 2.5rem 0; border: 1px solid rgba(201,168,76,0.2); }
+    figure img { width: 100%; display: block; filter: brightness(0.92); }
+    figcaption { font-family: 'Rajdhani', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9a9080; padding: 0.75rem 1rem; border-top: 1px solid rgba(201,168,76,0.2); }
+    .single-image { padding: 1.5rem 1rem; background: var(--dark-2); }
+    .single-image img { width: auto; max-width: 100%; max-height: 640px; margin: 0 auto; }
+    .buy-cta-wrap { margin: 2.5rem 0 1rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+    .buy-cta { display: inline-block; font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; padding: 15px 28px; background: var(--gold); color: #0a0a0a; transition: background 0.2s; }
+    .buy-cta:hover { background: var(--gold-light); }
+    .buy-cta-outline { display: inline-block; font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; padding: 14px 24px; color: var(--gold); border: 1px solid var(--border-solid); transition: background 0.2s; }
+    .buy-cta-outline:hover { background: rgba(201,168,76,0.1); }
+    .article-footer { background: var(--dark-2); border-top: 1px solid var(--border); padding: 4rem 0; }
+    .article-footer-inner { max-width: 780px; margin: 0 auto; padding: 0 3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
+    .back-btn { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--border-solid); padding: 14px 24px; transition: background 0.2s; }
+    .back-btn:hover { background: rgba(201,168,76,0.1); }
+    .free-book-cta { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; padding: 15px 28px; background: var(--gold); color: #0a0a0a; transition: background 0.2s; }
+    .free-book-cta:hover { background: var(--gold-light); }
+    footer { background: #050505; border-top: 1px solid var(--border); padding: 2.5rem 3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+    .footer-copy { font-size: 12px; color: var(--text-muted); font-family: 'Rajdhani', sans-serif; letter-spacing: 0.05em; }
+    @media (max-width: 768px) {
+      #navbar { padding: 0 1.75rem; }
+      .article-header-inner, .article-body-inner, .article-footer-inner { padding: 0 1.75rem; }
+      .article-title { font-size: 38px; }
+      .single-image img { max-height: 460px; }
+      footer { padding: 2rem 1.75rem; flex-direction: column; align-items: flex-start; }
+    }
+      .article-body ul { margin: 0 0 1.75rem 1.5rem; color: #c8c0b0; }
+    .article-body li { margin-bottom: 0.5rem; padding-left: 0.25rem; }
+    .article-body li::marker { color: var(--gold); }
+    .article-body h3 { font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-top: 2.5rem; margin-bottom: 1rem; }
+  </style>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f56986d2-67fe-4632-ba61-cb0809628ed9"></script>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">Charles Whitham</a>
+    <a href="index.html#blog" class="nav-back">← Back to Blog</a>
+  </nav>
+
+  <header class="article-header">
+    <div class="article-header-inner">
+      <div class="article-label">From the Desk &nbsp;·&nbsp; Book News</div>
+      <h1 class="article-title">Can Anyone See Me?</h1>
+      <p class="article-subtitle">A holiday sale, some honest numbers, and a favor to ask.</p>
+      <div class="article-meta">
+        <span class="article-date">December 6, 2026</span>
+        <span class="article-divider"></span>
+        <span class="article-author">Charles Whitham</span>
+      </div>
+    </div>
+  </header>
+
+  <article class="article-body">
+    <div class="article-body-inner">
+
+      <p class="lead">Merry Christmas! It's early, but I love the reason for the season, so I love to say it.</p>
+
+      <figure>
+        <div class="single-image">
+          <img src="images/All3.1.jpg" alt="Charles Whitham holding paperback copies of The Emotion Engine, Tatwitt, and Sheffield">
+        </div>
+        <figcaption>Sheffield, Tatwitt, and The Emotion Engine.</figcaption>
+      </figure>
+
+      <p>Let's start with the good news.</p>
+
+      <p>From December 10 through December 14, the Kindle edition of Sheffield will be 75% off. That's $0.99 for all five days, starting at 8 AM Pacific on the 10th. If you've been meaning to try one of my books and kept putting it off, this is the easiest way in. Sheffield was the first of the three, and it's a short read.</p>
+
+      <figure>
+        <div class="single-image">
+          <img src="images/sheffield-3d.jpg" alt="Sheffield by Charles Whitham in paperback">
+        </div>
+        <figcaption>Sheffield. 75% off on Kindle, December 10 to 14.</figcaption>
+      </figure>
+
+      <div class="buy-cta-wrap">
+        <a href="https://www.amazon.com/dp/B0G8LRQDP3" class="buy-cta" target="_blank" rel="noopener">Get Sheffield on Kindle →</a>
+      </div>
+
+      <p>Now for the honest part.</p>
+
+      <h2>The Emotion Engine, Two Weeks In</h2>
+
+      <p>The Emotion Engine came out on Kindle on November 23 and in paperback form on November 25. As of today, December 5, here's where it stands:</p>
+
+      <ul>
+        <li>Signed copies I sold myself: 8 (5 are on their way to America as you are reading this.)</li>
+        <li>Paperbacks sold on Amazon: 1</li>
+        <li>Kindle copies sold on Amazon: 1</li>
+      </ul>
+
+      <p>That's not a typo. Ten copies in two weeks, and eight of them went from my hands to yours.</p>
+
+      <figure>
+        <div class="single-image">
+          <img src="images/emotionbox.jpg" alt="An open shipping box filled with paperback copies of The Emotion Engine">
+        </div>
+        <figcaption>Where eight of the ten came from.</figcaption>
+      </figure>
+
+      <h2>The Whole Year</h2>
+
+      <p>All three books came out this year, so these are lifetime numbers. Here's everything Amazon has sold for me since January:</p>
+
+      <ul>
+        <li>Sheffield: 29 Kindle, 51 paperback</li>
+        <li>Tatwitt: 77 Kindle, 20 paperback</li>
+        <li>The Emotion Engine: 1 Kindle, 1 paperback</li>
+      </ul>
+
+      <p>That's 179 books. Kindle Unlimited readers have also read 6,523 pages, and Sheffield had 519 free downloads during a promotion back in February.</p>
+
+      <p>Then there's the other column. At my signing at Basement Books KC in Liberty, Missouri, I sold 50 books in one day. I sold 4 more at my signing at Infinity Books in Tokyo. Add the 8 signed copies of The Emotion Engine, and that's 62 books sold face to face.</p>
+
+      <figure>
+        <div class="single-image">
+          <img src="images/signingBBKC2026.jpg" alt="Charles signing a copy of Sheffield at a table in Basement Books KC, with copies of Tatwitt and Sheffield on display">
+        </div>
+        <figcaption>Signing Sheffield at Basement Books KC in Liberty.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="single-image">
+          <img src="images/signing-handoff.jpg" alt="Charles handing over a signed copy of Tatwitt at Infinity Books">
+        </div>
+        <figcaption>Handing over a signed copy of Tatwitt at Infinity Books, Asakusa.</figcaption>
+      </figure>
+
+      <p>Here's the comparison that stuck with me. I sold 50 books in one day in Liberty. Across September, October, and November combined, Amazon sold 12.</p>
+
+      <figure>
+        <img src="images/books-sold-chart.jpg" alt="Bar chart: 50 books sold in one day at Basement Books KC in Liberty, compared with 12 books sold on Amazon across September, October, and November combined">
+        <figcaption>One day in person vs. three months on Amazon.</figcaption>
+      </figure>
+
+      <h2>Why I'm Telling You This</h2>
+
+      <p>I feel invisible. That's the most honest way I can put it. I know my books aren't the issue. It is visibility. When people find my books, they love them. I hear that from readers all the time. The problem just isn't the books. The problem is getting seen at all inside the gigantic machine that is Amazon, where millions of books are shouting at the same time.</p>
+
+      <p>When I'm standing behind a table and someone picks up Tatwitt and asks me what it's about, I can tell them. Online, I'm one more cover in a scroll that never ends.</p>
+
+      <p>So I'm asking for help.</p>
+
+      <h2>If You're Shopping for a Reader This Christmas</h2>
+
+      <p>Books make good gifts, and I'd love for mine to be under someone's tree this year. Here are three ways to do it.</p>
+
+      <h3>Paperbacks on Amazon</h3>
+
+      <p>All three books are available in paperback and ship like anything else you order from Amazon.</p>
+
+      <div class="buy-cta-wrap">
+        <a href="https://www.amazon.com/dp/B0GG57W6WP" class="buy-cta" target="_blank" rel="noopener">Sheffield →</a>
+        <a href="https://www.amazon.com/dp/B0GTJ1D3FQ" class="buy-cta" target="_blank" rel="noopener">Tatwitt →</a>
+        <a href="https://www.amazon.com/dp/B0HMF78HG1" class="buy-cta" target="_blank" rel="noopener">The Emotion Engine →</a>
+      </div>
+
+      <h3>Kindle Gifts</h3>
+
+      <p>On any Kindle book page, look for the "Buy for others" box. Enter the person's email address, pick the day you want it delivered, and Amazon sends it for you. They don't even need a Kindle, just the free app. The one catch is that the person has to be in the same country as you.</p>
+
+      <div class="buy-cta-wrap">
+        <a href="https://www.amazon.com/dp/B0G8LRQDP3" class="buy-cta-outline" target="_blank" rel="noopener">Sheffield on Kindle →</a>
+        <a href="https://www.amazon.com/dp/B0GTF2NZTF" class="buy-cta-outline" target="_blank" rel="noopener">Tatwitt on Kindle →</a>
+        <a href="https://www.amazon.com/dp/B0HMBSGKMH" class="buy-cta-outline" target="_blank" rel="noopener">The Emotion Engine on Kindle →</a>
+      </div>
+
+      <h3>Signed Copies from Me</h3>
+
+      <p>I'm happy to sign and mail books from Japan. Just reach out through the <a href="index.html#contact">contact form on my site</a>. But I need to be straight with you: these will not make it to the US by Christmas. I have books I mailed two weeks ago that are still on their way. If you want a signed copy as a late gift or a New Year's present, I'm your guy.</p>
+
+      <div class="buy-cta-wrap">
+        <a href="index.html#contact" class="buy-cta-outline">Request a Signed Copy →</a>
+      </div>
+
+      <h2>If You've Already Bought One</h2>
+
+      <p>Thank you. Truly. And if you have a minute, please leave a review on Amazon. Even a sentence or two helps. Reviews are one of the few things that make Amazon show a book to more people, and they help me more than almost anything else. A rating on <a href="https://www.goodreads.com/author/show/24110984.Charles_Whitham" target="_blank" rel="noopener">Goodreads</a> helps too. And if you liked the book, tell a friend.</p>
+
+      <p>Thanks for reading this far, and thanks for seeing me.</p>
+
+      <p class="signature">—Charles</p>
+
+    </div>
+  </article>
+
+  <div class="article-footer">
+    <div class="article-footer-inner">
+      <a href="index.html#blog" class="back-btn">← Back to Blog</a>
+      <a href="free-book.html" class="free-book-cta">Get the Free Novella →</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Whitham Press, Inc.</div>
+    <div class="footer-copy">© 2026 Charles Whitham. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
