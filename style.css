@@ -1363,6 +1363,50 @@ footer {
   padding: 1.5rem !important;
 }
 
+/* MailerLite's own styles use an ID selector, so these rules repeat the
+   section ID (#giveaway#giveaway) to outrank them. Homepage signup only. */
+#giveaway#giveaway .ml-embedded input[type="email"],
+#giveaway#giveaway .ml-embedded input[type="text"] {
+  background: var(--dark-3) !important;
+  border: 1px solid var(--border-solid) !important;
+  border-radius: 0 !important;
+  color: var(--text) !important;
+  font-family: 'Crimson Pro', Georgia, serif !important;
+  font-size: 17px !important;
+  height: auto !important;
+  padding: 0.85rem 1rem !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  margin-bottom: 0.9rem !important;
+}
+#giveaway#giveaway .ml-embedded input::placeholder { color: var(--text-muted) !important; }
+#giveaway#giveaway .ml-embedded input:focus { border-color: var(--gold) !important; outline: none !important; }
+#giveaway#giveaway .ml-embedded button {
+  background: var(--gold) !important;
+  color: #0a0a0a !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-family: 'Rajdhani', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  height: auto !important;
+  width: 100% !important;
+  padding: 15px 24px !important;
+  cursor: pointer !important;
+  transition: background 0.2s !important;
+}
+#giveaway#giveaway .ml-embedded button:hover { background: var(--gold-light) !important; }
+#giveaway#giveaway .ml-embedded .ml-form-successBody,
+#giveaway#giveaway .ml-embedded .ml-form-embedWrapper,
+#giveaway#giveaway .ml-embedded .ml-form-embedBody { background: transparent !important; }
+#giveaway#giveaway .ml-embedded .ml-form-successBody h4,
+#giveaway#giveaway .ml-embedded .ml-form-successBody p {
+  color: var(--gold) !important;
+  text-align: center !important;
+}
+
 /* ---- HOMEPAGE BLOG EXTRAS (moved out of inline styles) ---- */
 .blog-cadence {
   font-family: 'Rajdhani', sans-serif;
