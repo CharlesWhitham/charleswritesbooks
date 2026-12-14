@@ -2033,6 +2033,10 @@ body.home::after {
 .w-signup-text { font-size: 19px; color: #b8b0a0; line-height: 1.8; max-width: 620px; margin: 0 auto 0.75rem; }
 .w-signup-form { max-width: 440px; margin: 2.5rem auto 0; text-align: left; }
 
+/* "Books Published" number centered under its label */
+.h-fact-center { justify-self: start; width: max-content; }
+.h-fact-center .fact-value { text-align: center; }
+
 /* ---- RESPONSIVE ---- */
 @media (max-width: 1024px) {
   .w-name { font-size: 88px; }
