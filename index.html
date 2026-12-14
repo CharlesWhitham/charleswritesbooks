@@ -3,16 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Charles Whitham — American speculative fiction author based in Japan. Author of Sheffield and Tatwitt. Published by Whitham Press.">
   <title>Charles Whitham — Author</title>
+  <meta name="claude:search" content="Refreshed homepage for author Charles Whitham's website. Dark charcoal and gold design with a hero, a free novella signup band near the top, his three novels, reader reviews, latest blog posts, about, interviews and a contact form.">
+  <meta name="description" content="Charles Whitham is an American speculative fiction author based in Japan. Author of Sheffield, Tatwitt, and The Emotion Engine. Published by Whitham Press.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- MailerLite Universal -->
+  <script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2170809');
+  </script>
+  <!-- End MailerLite Universal -->
+
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f56986d2-67fe-4632-ba61-cb0809628ed9"></script>
 </head>
-<body>
+<body class="home">
 
   <!-- NAVIGATION -->
   <nav id="navbar">
@@ -26,204 +38,264 @@
         <li><a href="blog-archive.html">Archive</a></li>
         <li><a href="#interviews">Interviews</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="#giveaway" class="nav-cta">Free Book</a></li>
+        <li><a href="#giveaway" class="nav-cta" data-umami-event="Nav: Free Book">Free Book</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- SALE BANNER: Sheffield Kindle Countdown Deal.
-       Hidden by default. The script below shows it only from
-       Dec 10, 2026 8:00 AM PST to Dec 14, 2026 8:00 AM PST,
-       matching the deal times in KDP. Safe to leave in place afterward. -->
-  <div class="event-banner" id="saleBanner" hidden>
-    <div class="event-banner-inner">
-      <span class="event-banner-label">Kindle Deal</span>
-      <span class="event-banner-text">Sheffield is 99 cents on Kindle until December 14</span>
-      <a href="https://www.amazon.com/dp/B0G8LRQDP3" class="event-banner-link" target="_blank" rel="noopener">Get It on Amazon →</a>
-    </div>
-  </div>
-  <script>
-    (function () {
-      var banner = document.getElementById('saleBanner');
-      if (!banner) return;
-      var now = Date.now();
-      var start = Date.parse('2026-12-10T16:00:00Z'); // Dec 10, 8:00 AM PST
-      var end = Date.parse('2026-12-14T16:00:00Z');   // Dec 14, 8:00 AM PST
-      if (now >= start && now < end) {
-        banner.hidden = false;
-      }
-    })();
-  </script>
-
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-left">
-      <div class="hero-eyebrow">Whitham Press &nbsp;·&nbsp; American Author &nbsp;·&nbsp; Japan</div>
-      <h1 class="hero-name">Charles<span>Whitham</span></h1>
-      <div class="hero-subtitle">Speculative Fiction &nbsp;·&nbsp; Emotional Realism</div>
-      <p class="hero-bio">Stories that live at the intersection of logic and belief — where obsession, identity, and the unseen pressures of reality collide.</p>
-      <div class="hero-cta">
-        <a href="#books" class="btn-primary">Explore the Books</a>
-        <a href="#giveaway" class="btn-secondary">Get Free Novella</a>
+  <!-- HERO: full-screen art -->
+  <header class="w-hero" id="home">
+    <div class="container">
+      <div class="w-hero-row">
+        <div>
+          <div class="w-eyebrow">Speculative Fiction &nbsp;·&nbsp; Written in Japan</div>
+          <h1 class="w-name">Charles<br><span>Whitham</span></h1>
+          <p class="w-hero-line">Stories that live at the intersection of logic and belief, where obsession, identity, and the unseen pressures of reality collide.</p>
+          <div class="w-hero-actions">
+            <a href="#giveaway" class="btn-primary" data-umami-event="Hero: Get Free Novella">Get the Free Novella</a>
+            <a href="#books" class="w-circle" data-umami-event="Hero: Explore the Books">Explore the Books</a>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="hero-right">
-      <div class="hero-books">
-        <img src="images/SHEFFIELDnewebook.jpg" alt="Sheffield by Charles Whitham" class="book-img-hero">
-        <img src="images/TatwittNC.jpg" alt="Tatwitt by Charles Whitham" class="book-img-hero featured">
-        <img src="images/EmotionEngineEBOOK.jpg" alt="The Emotion Engine by Charles Whitham, out now" class="book-img-hero">
+  </header>
+
+  <!-- FEATURED NEW RELEASE -->
+  <section class="w-feature" id="new">
+    <div class="w-feature-grid">
+      <div class="w-feature-art" role="img" aria-label="The Emotion Engine book on a table beside a purple crystal and a glowing orb"></div>
+      <div class="w-feature-body">
+        <div class="section-label">New Release &nbsp;·&nbsp; Out Now</div>
+        <h2 class="w-feature-title">The Emotion <em>Engine</em></h2>
+        <p class="w-feature-text">Shaden Stewart was born with a defect in his brain that left him incapable of fear. No anxiety. No hesitation. No instinct for self-preservation.</p>
+        <p class="w-feature-text">To E.S.T.A., he was exactly what a dead world required.</p>
+        <div class="w-feature-price">Kindle <strong>$5.99</strong> &nbsp;·&nbsp; Paperback <strong>$14.99</strong></div>
+        <div class="w-feature-actions">
+          <a href="https://www.amazon.com/dp/B0HMF78HG1" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Feature: Buy The Emotion Engine">Buy on Amazon →</a>
+          <a href="#contact" class="w-circle" data-umami-event="Feature: Signed Copy">Signed Copy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY PANELS -->
+  <section class="w-story">
+    <div class="container">
+      <div class="w-center-head">
+        <div class="section-label">The Emotion Engine</div>
+        <h2 class="section-title">Step Into the Story</h2>
+        <p>Lavender skies. A landscape that has not seen living nature in longer than he can calculate.</p>
+      </div>
+      <div class="w-panels">
+        <div class="w-panel">
+          <img src="images/shaden-arriving.jpg" alt="An astronaut strapped into a cockpit lit red by warning lights">
+          <div class="w-panel-label"><span class="w-panel-num">I</span>The Arrival</div>
+        </div>
+        <div class="w-panel">
+          <img src="images/shaden-walking.jpg" alt="An astronaut walking alone across a purple alien plain under a bright sun">
+          <div class="w-panel-label"><span class="w-panel-num">II</span>The Walk</div>
+        </div>
+        <div class="w-panel">
+          <img src="images/shaden-door.jpg" alt="An astronaut pulling at a sealed metal door set into purple rock">
+          <div class="w-panel-label"><span class="w-panel-num">III</span>The Door</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATURES -->
+  <section class="w-creatures">
+    <div class="container">
+      <div class="w-center-head">
+        <div class="section-label">The Creatures</div>
+        <h2 class="section-title">Naming Is Easier Than Feeling</h2>
+        <p>Every creature on the planet gets its name from Shaden, a man who names things instead of feeling them.</p>
+      </div>
+      <div class="w-creature-grid">
+        <div class="w-creature">
+          <div class="w-creature-img"><img src="images/hexling.jpg" alt="A hexling, a grazing animal on a purple volcanic plain"></div>
+          <h3 class="w-creature-name">Hexling</h3>
+          <p class="w-creature-text">Built for open ground, and the first creature Shaden bothers to name.</p>
+        </div>
+        <div class="w-creature">
+          <div class="w-creature-img"><img src="images/velokai.jpg" alt="The velokai, a black feathered predator with a cluster of eyes"></div>
+          <h3 class="w-creature-name">Velokai</h3>
+          <p class="w-creature-text">Feathered, fast, many-eyed, and the reason nothing grazes the plains for long.</p>
+        </div>
+        <div class="w-creature">
+          <div class="w-creature-img"><img src="images/scrappion.jpg" alt="A scrappion, an armored creature with a curved tail standing in glowing lava"></div>
+          <h3 class="w-creature-name">Scrappion</h3>
+          <p class="w-creature-text">Cat-sized, moves in packs, and keeps its venom in its tail.</p>
+        </div>
+      </div>
+      <div class="w-more">
+        <a href="blog-alien-creatures.html" class="signup-more" data-umami-event="Creatures: Read the post">Read About the Creatures →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE NOVELLA + NEWSLETTER SIGNUP -->
+  <section class="w-signup" id="giveaway">
+    <div class="w-signup-bg"></div>
+    <div class="container">
+      <img src="images/TheLastHonestLIe.jpg" alt="The Last Honest Lie by Charles Whitham" class="w-signup-cover">
+      <div class="section-label">Free Exclusive Novella</div>
+      <h2 class="w-signup-title">Get <em>The Last Honest Lie</em> Free</h2>
+      <p class="w-signup-text">A complete 6,700-word standalone story you won't find anywhere else. Join my reader list and it goes straight to your inbox as an EPUB and a PDF.</p>
+      <p class="w-signup-text">Once a month I'll also send a short newsletter with new blog posts, upcoming sales, and what I'm working on.</p>
+      <div class="w-signup-form">
+        <div class="signup-form-wrap">
+          <div class="signup-form-label">Send Me the Book</div>
+          <div class="ml-embedded" data-form="i7meCs"></div>
+        </div>
+        <p class="signup-note">No spam. Unsubscribe anytime.</p>
       </div>
     </div>
   </section>
 
   <!-- BOOKS -->
-  <section class="books-section" id="books">
+  <section class="h-books" id="books">
     <div class="container">
-      <div class="section-label">Works</div>
-      <h2 class="section-title">The Books</h2>
-      <div class="books-grid">
+      <div class="h-head">
+        <div class="section-label">The Books</div>
+        <h2 class="section-title">Three Novels. One Universe.</h2>
+        <p class="h-head-intro">Every book stands on its own. Read more than one and you'll start to notice things.</p>
+      </div>
+      <div class="h-books-grid">
 
-        <div class="book-card">
-          <div class="book-cover-wrap">
-            <img src="images/EmotionEngineEBOOK.jpg" alt="The Emotion Engine book cover">
+        <article class="h-book">
+          <div class="h-book-cover"><img src="images/EmotionEngineEBOOK.jpg" alt="The Emotion Engine book cover"></div>
+          <div class="h-book-body">
+            <div class="book-genre">Science Fiction &nbsp;·&nbsp; New</div>
+            <h3 class="h-book-title">The Emotion Engine</h3>
+            <p class="h-book-hook">Shaden Stewart is sent alone to a hostile alien world with one directive: survive long enough to report back. What he finds there will cost him more than his mission.</p>
+            <div class="h-book-price"><span>Kindle <strong>$5.99</strong></span><span>Paperback <strong>$14.99</strong></span></div>
+            <a href="https://www.amazon.com/dp/B0HMF78HG1" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Buy on Amazon: The Emotion Engine">Buy on Amazon →</a>
           </div>
-          <div class="book-info">
-            <div class="book-genre">Science Fiction</div>
-            <h3 class="book-title">The Emotion Engine</h3>
-            <div class="book-edition">Kindle &amp; Paperback: Out Now</div>
-            <p class="book-desc">They told him it was a one-way trip. He wasn't bothered by it. Shaden Stewart is sent alone to a hostile alien world with one directive: survive long enough to report back. What he finds there will cost him more than his mission.</p>
-            <p class="book-desc">A science fiction novel about survival, emotional absence, and what it means to feel something on a world that was never meant for you.</p>
-            <p class="book-desc"><strong>Kindle eBook:</strong> $5.99<br><strong>Paperback:</strong> $14.99</p>
-            <div class="book-links">
-              <a href="https://www.amazon.com/dp/B0HMF78HG1" class="book-buy" target="_blank" rel="noopener">Buy on Amazon →</a>
-            </div>
-          </div>
-        </div>
+        </article>
 
-        <div class="book-card">
-          <div class="book-cover-wrap">
-            <img src="images/TatwittNC.jpg" alt="Tatwitt book cover">
-          </div>
-          <div class="book-info">
+        <article class="h-book">
+          <div class="h-book-cover"><img src="images/TatwittNC.jpg" alt="Tatwitt book cover"></div>
+          <div class="h-book-body">
             <div class="book-genre">Dark Fantasy &nbsp;·&nbsp; Folklore</div>
-            <h3 class="book-title">Tatwitt</h3>
-            <div class="book-edition">2026</div>
-            <p class="book-desc">She wanted a child. She got a monster — and a miracle. When Emily Hartley drinks both halves of an ancient fertility charm, her twin daughters arrive marked by the choice.</p>
-            <p class="book-desc">A modern reimagining of the Norwegian folktale <em>Tatterhood</em> — about the daughter who was never supposed to exist, and what happens when she stops waiting for permission to become herself.</p>
-            <p class="book-desc"><strong>Kindle eBook:</strong> $4.99<br><strong>Paperback:</strong> $13.99</p>
-            <div class="book-links">
-              <a href="https://www.amazon.com/dp/B0GTJ1D3FQ" class="book-buy" target="_blank" rel="noopener">Buy on Amazon →</a>
-            </div>
+            <h3 class="h-book-title">Tatwitt</h3>
+            <p class="h-book-hook">She wanted a child. She got a monster, and a miracle. A modern reimagining of the Norwegian folktale <em>Tatterhood</em>, about the daughter who was never supposed to exist.</p>
+            <div class="h-book-price"><span>Kindle <strong>$4.99</strong></span><span>Paperback <strong>$13.99</strong></span></div>
+            <a href="https://www.amazon.com/dp/B0GTJ1D3FQ" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Buy on Amazon: Tatwitt">Buy on Amazon →</a>
           </div>
-        </div>
+        </article>
 
-        <div class="book-card">
-          <div class="book-cover-wrap">
-            <img src="images/SHEFFIELDnewebook.jpg" alt="Sheffield book cover">
-          </div>
-          <div class="book-info">
+        <article class="h-book">
+          <div class="h-book-cover"><img src="images/SHEFFIELDnewebook.jpg" alt="Sheffield book cover"></div>
+          <div class="h-book-body">
             <div class="book-genre">Science Fiction &nbsp;·&nbsp; YA</div>
-            <h3 class="book-title">Sheffield</h3>
-            <div class="book-edition">Second Edition</div>
-            <p class="book-desc">When fifteen-year-old Sheffield sneaks into his father's lab and steps inside a chamber he was never supposed to touch, he doesn't just break the rules. He breaks reality.</p>
-            <p class="book-desc">Pulled across the boundary between worlds, he finds himself stranded in a future he was never meant to see — where time travel is regulated like a controlled substance, and a death cult called T.I.M.E. once brought civilization to the edge of extinction.</p>
-            <p class="book-desc"><strong>Kindle eBook:</strong> $3.99<br><strong>Paperback:</strong> $12.99</p>
-            <div class="book-links">
-              <a href="https://www.amazon.com/dp/B0GG57W6WP" class="book-buy" target="_blank" rel="noopener">Buy on Amazon →</a>
-            </div>
+            <h3 class="h-book-title">Sheffield</h3>
+            <p class="h-book-hook">When fifteen-year-old Sheffield steps inside a chamber he was never supposed to touch, he doesn't just break the rules. He breaks reality.</p>
+            <div class="h-book-price"><span>Kindle <strong>$3.99</strong></span><span>Paperback <strong>$12.99</strong></span></div>
+            <a href="https://www.amazon.com/dp/B0GG57W6WP" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Buy on Amazon: Sheffield">Buy on Amazon →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="h-reviews" id="reviews">
+    <div class="container">
+      <div class="h-reviews-grid">
+        <div>
+          <div class="section-label">Reader Response</div>
+          <div class="h-quote-mark">&ldquo;</div>
+          <p class="h-quote">Tatwitt is a modern fairytale. Beautiful. Loved it.</p>
+          <div class="h-stars">★★★★★</div>
+          <div class="h-quote-source">Alma Mesa &nbsp;·&nbsp; Amazon Verified</div>
+        </div>
+        <div class="h-mini-list">
+          <div class="h-mini">
+            <p class="h-mini-text">Gripping from Hollywood to Las Vegas. Tatwitt is hauntingly beautiful.</p>
+            <div class="h-mini-source">Jelly &nbsp;·&nbsp; Amazon Verified</div>
+          </div>
+          <div class="h-mini">
+            <p class="h-mini-text">Each chapter keeps you wanting to read more. Good sci-fi book.</p>
+            <div class="h-mini-source">Tammy L. Odom &nbsp;·&nbsp; Amazon Verified</div>
+          </div>
+          <div class="h-mini">
+            <p class="h-mini-text">Great read! Love this story!</p>
+            <div class="h-mini-source">Bryan Lee &nbsp;·&nbsp; Amazon Verified</div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- BLOG -->
-  <section class="blog-section" id="blog">
+  <section class="h-blog" id="blog">
     <div class="container">
-      <div class="section-label">From the Desk</div>
-      <h2 class="section-title">Latest Writing</h2>
-      <p style="font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);margin-top:-1.75rem;margin-bottom:2.5rem;">New posts every other Sunday</p>
-
-      <!-- Featured post -->
-      <a href="blog-can-anyone-see-me.html" class="blog-card-featured">
-        <div class="blog-featured-meta">
-          <span class="blog-featured-tag">Latest Post</span>
-          <span class="blog-date">December 6, 2026</span>
+      <div class="h-blog-head">
+        <div>
+          <div class="section-label">From the Desk</div>
+          <h2 class="section-title">Latest Writing</h2>
+          <p class="blog-cadence">New posts every other Sunday</p>
         </div>
-        <h3 class="blog-featured-title">Can Anyone See Me?</h3>
-        <p class="blog-featured-excerpt">Sheffield is 75% off on Kindle from December 10 to 14, my honest sales numbers for the year, and a few ways you can help this Christmas.</p>
-        <span class="blog-read-more">Read More →</span>
-      </a>
-
-      <!-- Two smaller cards -->
-      <div class="blog-grid">
-        <article class="blog-card">
-          <div class="blog-date">November 23, 2026</div>
-          <h3 class="blog-title">The Emotion Engine Is Out</h3>
-          <p class="blog-excerpt">The Kindle edition is live, a box of author copies arrives in Japan, six signed copies are already gone, and the paperback is two days away.</p>
-          <a href="blog-emotion-engine-launch.html" style="display:inline-block;margin-top:1rem;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(201,168,76,0.35);padding-bottom:3px;">Read More →</a>
-        </article>
-        <article class="blog-card">
-          <div class="blog-date">November 8, 2026</div>
-          <h3 class="blog-title">Stay for the Credits</h3>
-          <p class="blog-excerpt">Three standalone novels, one shared universe, a grocery store book aisle, and the author who made me want to hide things in plain sight.</p>
-          <a href="blog-stay-for-the-credits.html" style="display:inline-block;margin-top:1rem;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(201,168,76,0.35);padding-bottom:3px;">Read More →</a>
-        </article>
+        <a href="blog-archive.html" class="blog-all-btn">View All Posts →</a>
       </div>
-
-      <div style="text-align:center;margin-top:3rem;">
-        <a href="blog-archive.html" style="font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--border-solid);padding:14px 32px;display:inline-block;transition:background 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.1)'" onmouseout="this.style.background='transparent'">View All Posts →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- GIVEAWAY -->
-  <section class="giveaway-section" id="giveaway">
-    <div class="container">
-      <div class="giveaway-inner">
-        <div class="giveaway-cover-wrap">
-          <img src="images/TheLastHonestLIe.jpg" alt="The Last Honest Lie by Charles Whitham" class="giveaway-cover-img">
-        </div>
-        <div class="giveaway-text">
-          <div class="section-label">Free Exclusive Novella</div>
-          <h2 class="giveaway-title">Get <em>The Last<br>Honest Lie</em></h2>
-          <p class="giveaway-subtitle">A complete 6,700-word standalone story — never published anywhere else. Delivered instantly as EPUB + PDF. Free for readers who join the community.</p>
-          <a href="free-book.html" class="btn-primary">Claim Your Free Copy →</a>
+      <div class="h-blog-grid">
+        <a href="blog-can-anyone-see-me.html" class="h-post big">
+          <div class="h-post-meta">
+            <span class="blog-featured-tag">Latest Post</span>
+            <span class="blog-date">December 6, 2026</span>
+          </div>
+          <h3 class="h-post-title">Can Anyone See Me?</h3>
+          <p class="h-post-excerpt">Sheffield is 75% off on Kindle from December 10 to 14, my honest sales numbers for the year, and a few ways you can help this Christmas.</p>
+          <span class="blog-read-more">Read More →</span>
+        </a>
+        <div class="h-post-stack">
+          <a href="blog-emotion-engine-launch.html" class="h-post">
+            <div class="blog-date">November 23, 2026</div>
+            <h3 class="h-post-title">The Emotion Engine Is Out</h3>
+            <p class="h-post-excerpt">The Kindle edition is live, a box of author copies arrives in Japan, six signed copies are already gone, and the paperback is two days away.</p>
+            <span class="blog-read-more">Read More →</span>
+          </a>
+          <a href="blog-stay-for-the-credits.html" class="h-post">
+            <div class="blog-date">November 8, 2026</div>
+            <h3 class="h-post-title">Stay for the Credits</h3>
+            <p class="h-post-excerpt">Three standalone novels, one shared universe, a grocery store book aisle, and the author who made me want to hide things in plain sight.</p>
+            <span class="blog-read-more">Read More →</span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section class="about-section" id="about">
+  <section class="h-about" id="about">
     <div class="container">
-      <div class="section-label">The Author</div>
-      <h2 class="section-title">About Charles</h2>
-      <div class="about-grid">
-        <div class="about-photo-wrap">
-          <img src="images/charlescolor.jpg" alt="Charles Whitham, author" class="about-photo">
+      <div class="h-about-grid">
+        <div class="h-about-photo">
+          <img src="images/charlescolor.jpg" alt="Charles Whitham, author">
         </div>
-        <div class="about-text">
-          <p class="about-lead">An American novelist from Excelsior Springs, Missouri — now writing from Funabashi, Japan.</p>
+        <div class="h-about-text">
+          <div class="section-label">The Author</div>
+          <h2 class="section-title">About Charles</h2>
+          <p class="h-about-lead">An American novelist from Excelsior Springs, Missouri, now writing from Funabashi, Japan.</p>
           <p>Charles Whitham balances teaching English with writing fiction that explores the tension between logic and belief, structure and chaos. His work sits at the intersection of speculative science fiction and emotional realism, often examining obsession, identity, and the unseen pressures that shape people long before they recognize them.</p>
-          <p>His debut novel, <em>Sheffield</em>, follows a gifted teen navigating parallel worlds and the consequences of intellect untethered from certainty. His second novel, <em>Tatwitt</em>, expands that exploration into fractured realities and moral consequence.</p>
-          <p>Living abroad for fifteen years has sharpened his fascination with displacement and perception — themes that quietly surface throughout his work. His third novel, <em>The Emotion Engine</em>, was released on November 23, 2026.</p>
-          <p>Outside of writing, he plays Destiny 2, follows the Kansas City Chiefs from across the Pacific, and continues developing new speculative projects.</p>
-          <div class="about-facts">
-            <div class="fact-item">
+          <p>His debut novel, <em>Sheffield</em>, follows a gifted teen navigating parallel worlds and the consequences of intellect untethered from certainty. His second novel, <em>Tatwitt</em>, expands that exploration into fractured realities and moral consequence. His third, <em>The Emotion Engine</em>, was released on November 23, 2026.</p>
+          <p>Living abroad for fifteen years has sharpened his fascination with displacement and perception, themes that quietly surface throughout his work. Outside of writing, he plays Destiny 2, follows the Kansas City Chiefs from across the Pacific, and keeps developing new speculative projects.</p>
+          <div class="h-facts">
+            <div>
               <div class="fact-label">Based In</div>
               <div class="fact-value">Funabashi, Japan</div>
             </div>
-            <div class="fact-item">
+            <div>
               <div class="fact-label">Originally From</div>
               <div class="fact-value">Excelsior Springs, Missouri</div>
             </div>
-            <div class="fact-item">
+            <div>
               <div class="fact-label">Books Published</div>
               <div class="fact-value">3</div>
             </div>
-            <div class="fact-item">
+            <div>
               <div class="fact-label">Publisher</div>
               <div class="fact-value">Whitham Press, Inc.</div>
             </div>
@@ -242,56 +314,26 @@
         <div class="interview-card">
           <div class="interview-info">
             <div class="interview-host">Brain Hub Online &nbsp;·&nbsp; Tetsuya Yasukochi</div>
-            <h3 class="interview-title">10 Years to a Debut — Then a New Creative Journey</h3>
+            <h3 class="interview-title">10 Years to a Debut, Then a New Creative Journey</h3>
             <p class="interview-desc">On living in Japan, the long road to publishing Sheffield, and how Tatwitt came together in under three months.</p>
           </div>
-          <a href="https://www.youtube.com/watch?v=rfXegQg9Cd4" class="watch-btn" target="_blank" rel="noopener">Watch on YouTube →</a>
+          <a href="https://www.youtube.com/watch?v=rfXegQg9Cd4" class="watch-btn" target="_blank" rel="noopener" data-umami-event="Interview: 10 Years to a Debut">Watch on YouTube →</a>
         </div>
         <div class="interview-card">
           <div class="interview-info">
             <div class="interview-host">Brain Hub Online &nbsp;·&nbsp; Tetsuya Yasukochi</div>
             <h3 class="interview-title">The Inspiration Behind the Stories</h3>
-            <p class="interview-desc">Discussing the themes of identity, displacement, and what drives the work — from Star Wars to Norwegian folklore.</p>
+            <p class="interview-desc">Discussing the themes of identity, displacement, and what drives the work, from Star Wars to Norwegian folklore.</p>
           </div>
-          <a href="https://www.youtube.com/watch?v=aGx_Mft1aKY" class="watch-btn" target="_blank" rel="noopener">Watch on YouTube →</a>
+          <a href="https://www.youtube.com/watch?v=aGx_Mft1aKY" class="watch-btn" target="_blank" rel="noopener" data-umami-event="Interview: Inspiration Behind the Stories">Watch on YouTube →</a>
         </div>
         <div class="interview-card">
           <div class="interview-info">
             <div class="interview-host">Brain Hub Online &nbsp;·&nbsp; Tetsuya Yasukochi &nbsp;·&nbsp; Written Interview</div>
             <h3 class="interview-title">From a Decade-Long First Novel to a New Creative Journey</h3>
-            <p class="interview-desc">A full written transcript in English and Japanese — covering life in Japan, the writing process, and what's next.</p>
+            <p class="interview-desc">A full written transcript in English and Japanese, covering life in Japan, the writing process, and what's next.</p>
           </div>
-          <a href="https://note.com/yasukochi2020/n/na37b3ce8c3fa" class="watch-btn" target="_blank" rel="noopener">Read on Note →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REVIEWS -->
-  <section class="reviews-section" id="reviews">
-    <div class="container">
-      <div class="section-label">Reader Response</div>
-      <h2 class="section-title">What Readers Say</h2>
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">Tatwitt is a modern fairytale. Beautiful. Loved it.</p>
-          <div class="review-source">Alma Mesa &nbsp;·&nbsp; Amazon Verified</div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">Gripping from Hollywood to Las Vegas. Tatwitt is hauntingly beautiful.</p>
-          <div class="review-source">Jelly &nbsp;·&nbsp; Amazon Verified</div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">Each chapter keeps you wanting to read more. Good sci-fi book.</p>
-          <div class="review-source">Tammy L. Odom &nbsp;·&nbsp; Amazon Verified</div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">Great read! Love this story!</p>
-          <div class="review-source">Bryan Lee &nbsp;·&nbsp; Amazon Verified</div>
+          <a href="https://note.com/yasukochi2020/n/na37b3ce8c3fa" class="watch-btn" target="_blank" rel="noopener" data-umami-event="Interview: Written on Note">Read on Note →</a>
         </div>
       </div>
     </div>
@@ -304,7 +346,7 @@
         <div class="contact-left">
           <div class="section-label">Get In Touch</div>
           <h2 class="section-title">Contact</h2>
-          <p class="contact-desc">For press inquiries, book club requests, speaking engagements, or just to say hello — send a message and I'll get back to you.</p>
+          <p class="contact-desc">For press inquiries, book club requests, speaking engagements, signed copies, or just to say hello, send a message and I'll get back to you.</p>
           <div class="contact-details">
             <div class="contact-detail-item">
               <div class="fact-label">Response Time</div>
@@ -344,7 +386,7 @@
               <textarea id="contact-message" class="form-input form-textarea" placeholder="Your message…" rows="5"></textarea>
             </div>
             <button class="btn-primary contact-submit" id="contactSubmit">Send Message →</button>
-            <div class="form-success" id="formSuccess">Message sent — thank you. I'll be in touch soon.</div>
+            <div class="form-success" id="formSuccess">Message sent. Thank you, I'll be in touch soon.</div>
           </div>
         </div>
       </div>
@@ -370,7 +412,14 @@
 
   <script src="script.js"></script>
   <script>
-    // Contact form — Formspree
+    // Count newsletter signups from the homepage form in Umami
+    document.addEventListener('submit', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.ml-embedded')) {
+        try { if (window.umami) window.umami.track('Newsletter signup: homepage'); } catch (err) {}
+      }
+    }, true);
+
+    // Contact form, sent through Formspree
     document.getElementById('contactSubmit').addEventListener('click', async function() {
       var name = document.getElementById('contact-name').value.trim();
       var email = document.getElementById('contact-email').value.trim();
@@ -393,17 +442,18 @@
         if (response.ok) {
           document.getElementById('formSuccess').classList.add('visible');
           btn.style.display = 'none';
+          try { if (window.umami) window.umami.track('Contact form sent'); } catch (err) {}
         } else {
           btn.textContent = 'Send Message →';
           btn.style.opacity = '1';
           btn.disabled = false;
-          alert('Something went wrong — please try again.');
+          alert('Something went wrong. Please try again.');
         }
       } catch(e) {
         btn.textContent = 'Send Message →';
         btn.style.opacity = '1';
         btn.disabled = false;
-        alert('Something went wrong — please try again.');
+        alert('Something went wrong. Please try again.');
       }
     });
   </script>
