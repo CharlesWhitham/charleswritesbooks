@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signed Copies — Charles Whitham</title>
+  <meta name="description" content="Signed copies of Sheffield, Tatwitt, and The Emotion Engine, signed by Charles Whitham and mailed from Japan. $15 per book plus shipping at cost.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://charleswritesbooks.com/signed-copies.html">
+  <meta property="og:title" content="Signed Copies from Charles Whitham">
+  <meta property="og:description" content="$15 per book, signed and mailed from Japan. Shipping is charged at exactly what the post office charges.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Signed copies page only */
+    .sc-hero {
+      position: relative;
+      background: var(--dark-2);
+      border-bottom: 1px solid var(--border);
+      padding: calc(var(--nav-height) + 5rem) 0 4.5rem;
+      overflow: hidden;
+    }
+    .sc-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 50% 60% at 85% 20%, rgba(201,168,76,0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 55% at 10% 90%, rgba(139,26,26,0.14) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .sc-hero .container { position: relative; z-index: 1; }
+    .sc-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    .sc-title em { color: var(--gold); }
+    .sc-intro { font-size: 21px; font-style: italic; color: #c8c0b0; line-height: 1.7; max-width: 640px; margin-bottom: 2.5rem; }
+    .sc-promise {
+      max-width: 720px;
+      border-left: 2px solid var(--gold);
+      background: rgba(201,168,76,0.05);
+      padding: 1.5rem 1.75rem;
+    }
+    .sc-promise p { font-size: 18px; color: #d8d0c0; line-height: 1.8; }
+
+    .sc-books { background: var(--dark); padding: 6rem 0; }
+    .sc-books .btn-secondary { text-align: center; }
+
+    .sc-how { background: var(--dark-3); border-top: 1px solid var(--border); padding: 6rem 0; }
+    .sc-steps {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .sc-step { border-top: 2px solid var(--gold); padding-top: 1.5rem; }
+    .sc-step-num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .sc-step-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+    .sc-step p { font-size: 17px; color: #b0a898; line-height: 1.75; }
+    .sc-note {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--text-muted);
+      max-width: 720px;
+      border-left: 2px solid var(--border-solid);
+      padding-left: 1.25rem;
+    }
+
+    .sc-order { background: var(--dark-2); border-top: 1px solid var(--border); padding: 7rem 0; scroll-margin-top: var(--nav-height); }
+    .sc-qty-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .sc-qty-label {
+      display: block;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .sc-total {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+    }
+    .sc-error {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: #e8a0a0;
+      border: 1px solid rgba(192,57,43,0.5);
+      padding: 0.75rem 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .sc-hero { padding: 4rem 0 4rem; }
+      .sc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .sc-title { font-size: 48px; }
+      .sc-intro { font-size: 18px; }
+      .sc-books, .sc-how { padding: 4.5rem 0; }
+      .sc-order { padding: 4.5rem 0; }
+      .sc-steps { grid-template-columns: minmax(0, 1fr); }
+      .sc-qty-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f56986d2-67fe-4632-ba61-cb0809628ed9"></script>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Charles Whitham</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#books">Books</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#blog">Blog</a></li>
+        <li><a href="blog-archive.html">Archive</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#giveaway" class="nav-cta" data-umami-event="Nav: Free Book">Free Book</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="sc-hero">
+    <div class="container">
+      <div class="section-label">Signed Copies &nbsp;·&nbsp; Mailed from Japan</div>
+      <h1 class="sc-title">Signed by <em>Me</em></h1>
+      <p class="sc-intro">Every copy is signed by hand at my desk in Funabashi and mailed by me. Any of the three books, $15 each.</p>
+      <div class="sc-promise">
+        <div class="fact-label">About Shipping</div>
+        <p>I make my money on the books, not on shipping. You pay exactly what the post office charges me to mail your order, and not a cent more. Postage depends on where you live and how many books you want, so I'll look up the real cost and tell you before you pay anything.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- BOOKS -->
+  <section class="sc-books">
+    <div class="container">
+      <div class="h-books-grid">
+
+        <article class="h-book">
+          <div class="h-book-cover"><img src="images/EmotionEngineEBOOK.jpg" alt="The Emotion Engine book cover"></div>
+          <div class="h-book-body">
+            <div class="book-genre">Science Fiction &nbsp;·&nbsp; New</div>
+            <h2 class="h-book-title">The Emotion Engine</h2>
+            <p class="h-book-hook">Shaden Stewart is sent alone to a hostile alien world with one directive: survive long enough to report back.</p>
+            <div class="h-book-price"><span>Signed Paperback</span><span><strong>$15</strong> + shipping</span></div>
+            <button type="button" class="btn-secondary sc-pick" data-book="qty-ee" data-umami-event="Signed: Pick The Emotion Engine">Request This Book</button>
+          </div>
+        </article>
+
+        <article class="h-book">
+          <div class="h-book-cover"><img src="images/TatwittNC.jpg" alt="Tatwitt book cover"></div>
+          <div class="h-book-body">
+            <div class="book-genre">Dark Fantasy &nbsp;·&nbsp; Folklore</div>
+            <h2 class="h-book-title">Tatwitt</h2>
+            <p class="h-book-hook">She wanted a child. She got a monster, and a miracle. A modern reimagining of the Norwegian folktale <em>Tatterhood</em>.</p>
+            <div class="h-book-price"><span>Signed Paperback</span><span><strong>$15</strong> + shipping</span></div>
+            <button type="button" class="btn-secondary sc-pick" data-book="qty-tatwitt" data-umami-event="Signed: Pick Tatwitt">Request This Book</button>
+          </div>
+        </article>
+
+        <article class="h-book">
+          <div class="h-book-cover"><img src="images/SHEFFIELDnewebook.jpg" alt="Sheffield book cover"></div>
+          <div class="h-book-body">
+            <div class="book-genre">Science Fiction &nbsp;·&nbsp; YA</div>
+            <h2 class="h-book-title">Sheffield</h2>
+            <p class="h-book-hook">When fifteen-year-old Sheffield steps inside a chamber he was never supposed to touch, he doesn't just break the rules. He breaks reality.</p>
+            <div class="h-book-price"><span>Signed Paperback</span><span><strong>$15</strong> + shipping</span></div>
+            <button type="button" class="btn-secondary sc-pick" data-book="qty-sheffield" data-umami-event="Signed: Pick Sheffield">Request This Book</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="sc-how">
+    <div class="container">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Four Simple Steps</h2>
+      <ol class="sc-steps">
+        <li class="sc-step">
+          <span class="sc-step-num">1</span>
+          <h3 class="sc-step-title">Send a Request</h3>
+          <p>Fill out the form below with the books you want and the country they're going to.</p>
+        </li>
+        <li class="sc-step">
+          <span class="sc-step-num">2</span>
+          <h3 class="sc-step-title">Get Your Total</h3>
+          <p>I check the postage and email you the full total: $15 per book plus the exact shipping cost.</p>
+        </li>
+        <li class="sc-step">
+          <span class="sc-step-num">3</span>
+          <h3 class="sc-step-title">Pay</h3>
+          <p>Pay by PayPal or Zelle. I'll send the payment details along with your total.</p>
+        </li>
+        <li class="sc-step">
+          <span class="sc-step-num">4</span>
+          <h3 class="sc-step-title">I Sign and Mail</h3>
+          <p>I sign your books, pack them, and send them off from Japan.</p>
+        </li>
+      </ol>
+      <p class="sc-note">Mail from Japan is slow. Some packages I've sent to the US have taken more than two weeks, so please plan ahead if a book is meant as a gift.</p>
+    </div>
+  </section>
+
+  <!-- REQUEST FORM -->
+  <section class="sc-order" id="request">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-left">
+          <div class="section-label">Request a Signed Copy</div>
+          <h2 class="section-title">Your Order</h2>
+          <p class="contact-desc">Nothing is charged when you send this. It just tells me what you'd like, so I can work out your total and write back.</p>
+          <div class="contact-details">
+            <div class="contact-detail-item">
+              <div class="fact-label">Price</div>
+              <div class="fact-value">$15 per book, plus shipping at cost</div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="fact-label">Payment</div>
+              <div class="fact-value">PayPal or Zelle</div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="fact-label">Response Time</div>
+              <div class="fact-value">Usually within 48 hours</div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-right">
+          <div class="contact-form-wrap">
+            <div class="form-group">
+              <label class="form-label" for="sc-name">Name</label>
+              <input type="text" id="sc-name" class="form-input" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sc-email">Email</label>
+              <input type="email" id="sc-email" class="form-input" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sc-country">Shipping To (Country)</label>
+              <input type="text" id="sc-country" class="form-input" placeholder="e.g. United States">
+            </div>
+            <div class="form-group">
+              <span class="form-label">How Many of Each</span>
+              <div class="sc-qty-grid">
+                <div class="sc-qty">
+                  <label class="sc-qty-label" for="qty-ee">The Emotion Engine</label>
+                  <select id="qty-ee" class="form-input form-select">
+                    <option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                  </select>
+                </div>
+                <div class="sc-qty">
+                  <label class="sc-qty-label" for="qty-tatwitt">Tatwitt</label>
+                  <select id="qty-tatwitt" class="form-input form-select">
+                    <option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                  </select>
+                </div>
+                <div class="sc-qty">
+                  <label class="sc-qty-label" for="qty-sheffield">Sheffield</label>
+                  <select id="qty-sheffield" class="form-input form-select">
+                    <option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sc-inscription">Who Should I Sign It To? (Optional)</label>
+              <input type="text" id="sc-inscription" class="form-input" placeholder="e.g. To Sarah">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sc-message">Anything Else? (Optional)</label>
+              <textarea id="sc-message" class="form-input form-textarea" placeholder="Questions, a note for the inscription, or more than five copies…" rows="4"></textarea>
+            </div>
+            <div class="sc-total" id="scTotal">Books: $0 + shipping</div>
+            <div class="sc-error" id="scError" hidden></div>
+            <button class="btn-primary contact-submit" id="scSubmit">Send My Request →</button>
+            <div class="form-success" id="scSuccess">Request sent. Thank you! I'll email you your total soon.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-logo">Whitham Press, Inc.</div>
+        <div class="footer-copy">© 2026 Charles Whitham. All rights reserved.</div>
+      </div>
+      <nav class="social-links" aria-label="Social media links">
+        <a href="https://www.amazon.com/stores/Charles-Whitham/author/B0GG4XSCPX" target="_blank" rel="noopener">Amazon</a>
+        <a href="https://www.instagram.com/charleswritesbooks/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/charleswbooks" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="https://www.goodreads.com/author/show/24110984.Charles_Whitham" target="_blank" rel="noopener">Goodreads</a>
+        <a href="https://www.youtube.com/@CharlesWhitham-j4g" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile menu
+      var toggle = document.getElementById('navToggle');
+      var links = document.getElementById('navLinks');
+      if (toggle && links) {
+        toggle.addEventListener('click', function () { links.classList.toggle('open'); });
+      }
+
+      var PRICE = 15;
+      var qtyIds = ['qty-ee', 'qty-tatwitt', 'qty-sheffield'];
+      var totalEl = document.getElementById('scTotal');
+
+      function updateTotal() {
+        var count = 0;
+        qtyIds.forEach(function (id) { count += parseInt(document.getElementById(id).value, 10) || 0; });
+        totalEl.textContent = 'Books: $' + (count * PRICE) + ' + shipping';
+        return count;
+      }
+      qtyIds.forEach(function (id) { document.getElementById(id).addEventListener('change', updateTotal); });
+
+      function pick(id) {
+        var sel = document.getElementById(id);
+        if (sel && sel.value === '0') sel.value = '1';
+        updateTotal();
+      }
+
+      // "Request This Book" buttons
+      document.querySelectorAll('.sc-pick').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pick(btn.getAttribute('data-book'));
+          document.getElementById('request').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Links like signed-copies.html?book=ee preselect a book
+      var map = { ee: 'qty-ee', tatwitt: 'qty-tatwitt', sheffield: 'qty-sheffield' };
+      var book = new URLSearchParams(window.location.search).get('book');
+      if (book && map[book]) pick(map[book]);
+
+      var errorEl = document.getElementById('scError');
+      function showError(msg) { errorEl.textContent = msg; errorEl.hidden = false; }
+
+      // Send the request through Formspree
+      document.getElementById('scSubmit').addEventListener('click', async function () {
+        errorEl.hidden = true;
+        var name = document.getElementById('sc-name').value.trim();
+        var email = document.getElementById('sc-email').value.trim();
+        var country = document.getElementById('sc-country').value.trim();
+        var inscription = document.getElementById('sc-inscription').value.trim();
+        var message = document.getElementById('sc-message').value.trim();
+        var count = updateTotal();
+
+        if (!name || !email || !country) { showError('Please fill in your name, email, and country.'); return; }
+        if (count === 0) { showError('Please choose at least one book.'); return; }
+
+        var q = function (id) { return document.getElementById(id).value; };
+        var order = 'The Emotion Engine: ' + q('qty-ee') + ', Tatwitt: ' + q('qty-tatwitt') + ', Sheffield: ' + q('qty-sheffield');
+
+        var btn = document.getElementById('scSubmit');
+        btn.textContent = 'Sending…';
+        btn.disabled = true;
+        try {
+          var response = await fetch('https://formspree.io/f/xjyveadz', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              subject: 'Signed Copy Request',
+              name: name,
+              email: email,
+              country: country,
+              order: order,
+              books_total: '$' + (count * PRICE) + ' + shipping',
+              sign_to: inscription,
+              message: message
+            })
+          });
+          if (response.ok) {
+            document.getElementById('scSuccess').classList.add('visible');
+            btn.style.display = 'none';
+            try { if (window.umami) window.umami.track('Signed copy request sent'); } catch (err) {}
+          } else {
+            btn.textContent = 'Send My Request →';
+            btn.disabled = false;
+            showError('Something went wrong. Please try again.');
+          }
+        } catch (e) {
+          btn.textContent = 'Send My Request →';
+          btn.disabled = false;
+          showError('Something went wrong. Please try again.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
