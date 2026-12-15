@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SCHEDULED POST: until Sunday, December 20, 2026 at 12:00 AM Pacific
+       (5:00 PM Japan time), anyone who opens this page is sent to the homepage. -->
+  <script>
+    if (Date.now() < Date.parse('2026-12-20T08:00:00Z')) { window.location.replace('index.html'); }
+  </script>
+  <meta name="description" content="How half a life spent learning the language of music led Charles Whitham to writing novels, and a question for readers: what are your dreams?">
+  <title>From Musician to Author — Charles Whitham</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #c9a84c; --gold-light: #e8c97a; --dark: #0a0a0a; --dark-2: #111111;
+      --dark-3: #1a1a1a; --text: #e8e0d0; --text-muted: #9a9080;
+      --border: rgba(201,168,76,0.2); --border-solid: rgba(201,168,76,0.35); --nav-height: 68px;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--text); font-family: 'Crimson Pro', Georgia, serif; font-size: 20px; line-height: 1.85; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 999; height: var(--nav-height); background: rgba(10,10,10,0.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; }
+    .nav-logo { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+    .nav-back { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); transition: color 0.2s; }
+    .nav-back:hover { color: var(--gold); }
+    .article-header { padding-top: calc(var(--nav-height) + 5rem); padding-bottom: 4rem; background: var(--dark-2); border-bottom: 1px solid var(--border); }
+    .article-header-inner { max-width: 780px; margin: 0 auto; padding: 0 3rem; }
+    .article-label { font-family: 'Rajdhani', sans-serif; font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .article-title { font-family: 'Cormorant Garamond', serif; font-size: 58px; font-weight: 700; line-height: 1.05; color: var(--text); margin-bottom: 1.5rem; }
+    .article-subtitle { font-size: 22px; color: #b8b0a0; font-style: italic; line-height: 1.7; margin-bottom: 2rem; }
+    .article-meta { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .article-date, .article-author { font-family: 'Rajdhani', sans-serif; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-muted); }
+    .article-divider { width: 1px; height: 14px; background: var(--border-solid); }
+    .article-body { padding: 5rem 0 7rem; }
+    .article-body-inner { max-width: 780px; margin: 0 auto; padding: 0 3rem; }
+    .article-body p { margin-bottom: 1.75rem; color: #c8c0b0; }
+    .article-body p a { color: var(--gold); border-bottom: 1px solid var(--border-solid); transition: color 0.2s, border-color 0.2s; }
+    .article-body p a:hover { color: var(--gold-light); border-color: var(--gold-light); }
+    .article-body .lead { font-size: 22px; color: #d8d0c0; font-style: italic; line-height: 1.75; margin-bottom: 2.5rem; }
+    .article-body .signature { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: var(--gold); margin-top: 2.5rem; }
+    figure { margin: 2.5rem 0; border: 1px solid rgba(201,168,76,0.2); }
+    figcaption { font-family: 'Rajdhani', sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #9a9080; padding: 0.75rem 1rem; border-top: 1px solid rgba(201,168,76,0.2); }
+    .single-image { padding: 1.5rem 1rem; background: var(--dark-2); }
+    .single-image img { width: auto; max-width: 100%; max-height: 640px; margin: 0 auto; filter: brightness(0.92); }
+    .band-image { background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba(201,168,76,0.12) 0%, var(--dark-2) 70%); }
+    .band-image img { filter: none; max-height: 560px; }
+    .article-footer { background: var(--dark-2); border-top: 1px solid var(--border); padding: 4rem 0; }
+    .article-footer-inner { max-width: 780px; margin: 0 auto; padding: 0 3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
+    .back-btn { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--border-solid); padding: 14px 24px; transition: background 0.2s; }
+    .back-btn:hover { background: rgba(201,168,76,0.1); }
+    .free-book-cta { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; padding: 15px 28px; background: var(--gold); color: #0a0a0a; transition: background 0.2s; }
+    .free-book-cta:hover { background: var(--gold-light); }
+    footer { background: #050505; border-top: 1px solid var(--border); padding: 2.5rem 3rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+    .footer-copy { font-size: 12px; color: var(--text-muted); font-family: 'Rajdhani', sans-serif; letter-spacing: 0.05em; }
+    @media (max-width: 768px) {
+      #navbar { padding: 0 1.75rem; }
+      .article-header-inner, .article-body-inner, .article-footer-inner { padding: 0 1.75rem; }
+      .article-title { font-size: 38px; }
+      .single-image img { max-height: 460px; }
+      footer { padding: 2rem 1.75rem; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f56986d2-67fe-4632-ba61-cb0809628ed9"></script>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">Charles Whitham</a>
+    <a href="index.html#blog" class="nav-back">← Back to Blog</a>
+  </nav>
+
+  <header class="article-header">
+    <div class="article-header-inner">
+      <div class="article-label">From the Desk &nbsp;·&nbsp; Writing Life</div>
+      <h1 class="article-title">From Musician to Author</h1>
+      <p class="article-subtitle">What three-minute songs taught me about writing novels, and a question I'd love you to answer.</p>
+      <div class="article-meta">
+        <span class="article-date">December 20, 2026</span>
+        <span class="article-divider"></span>
+        <span class="article-author">Charles Whitham</span>
+      </div>
+    </div>
+  </header>
+
+  <article class="article-body">
+    <div class="article-body-inner">
+
+      <figure>
+        <div class="single-image band-image">
+          <img src="images/colored_thimble-removebg-preview.png" alt="The four members of the band Thimble posing together, with Charles kneeling at the bottom in a black T-shirt">
+        </div>
+        <figcaption>Thimble. That's me at the bottom in the Chucky T-shirt.</figcaption>
+      </figure>
+
+      <p class="lead">I spent half of my life learning the language of music. The way it speaks in rhythm and sonics. How it uses its tempo to reach inside your soul and touch a place you thought you had hidden away. All that time was not wasted. It illuminated the path to who I really am in my innermost being.</p>
+
+      <p>By the time I moved to Japan, I had already stopped playing music for a few years. The part inside me that was responsible for creating things didn't go dormant, and it wouldn't leave me alone. Every day, even now, all these years later, I wake up with ideas for songs. I've told this story before, but while I was teaching English, one of my adult students encouraged me to start writing. At first I thought it was something I couldn't possibly be interested in. But I had always been interested in the lyrics of a song. I had spent years learning how to tell a story in three minutes well enough for someone to understand its message. Writing a book was just that. Only I went from choosing my words carefully for two to three minutes' worth of material to an expanded three to four hundred pages.</p>
+
+      <p>At first I was just writing when I had time. It took quite a while to learn how to write. My first novel, Sheffield, took years to complete, and it was a huge challenge to finish. Other than junior high and high school, I had never taken any special grammar or literature classes. I was writing blind. I learned many things writing that book. I remembered how much I liked to read. Stories I had read as a kid began to flood my mind, and an idea occurred to me. I wanted to take an old story and put new skin on it. I couldn't find anything I could use until I came across the Norwegian folktale Tatterhood.</p>
+
+      <p>Like a blind person uses the elbow of a seeing person to find their way, I used Tatterhood to help me write Tatwitt. It is the work I am most proud of so far. I updated the story and made it my own.</p>
+
+      <figure>
+        <div class="single-image">
+          <img src="images/TatwittNC.jpg" alt="Tatwitt by Charles Whitham, book cover">
+        </div>
+        <figcaption>Tatwitt. The work I'm most proud of so far.</figcaption>
+      </figure>
+
+      <p>My third novel, The Emotion Engine, began as a retelling of a Brothers Grimm fairy tale, but I soon found myself quite far from the original story.</p>
+
+      <p>I am currently writing my fourth novel, and I am using the bones of an old Japanese kids' story for it, but I am quickly finding that I'm not sure that is the right direction for what I am creating.</p>
+
+      <figure>
+        <div class="single-image">
+          <img src="images/All3.1.jpg" alt="Charles Whitham holding paperback copies of The Emotion Engine, Tatwitt, and Sheffield">
+        </div>
+        <figcaption>Three novels so far, with a fourth on the way.</figcaption>
+      </figure>
+
+      <p>I think what I would like to convey to you through all of this is that you can do anything you set your mind to. You have to focus, and you have to use your willpower, but in the end, your dreams are possible relative to how much energy you give them.</p>
+
+      <p>If I can say one last thing, it is this. I hope that through all of this, you can see how much it would mean to me to hear from you. What are your dreams? What are some things you want to accomplish in your short time in this thing we call life?</p>
+
+      <p>I hope you <a href="index.html#contact">reach out to me</a>. I read everything, and your opinions matter to me.</p>
+
+      <p>Thanks so much!</p>
+
+      <p class="signature">—Charles</p>
+
+    </div>
+  </article>
+
+  <div class="article-footer">
+    <div class="article-footer-inner">
+      <a href="index.html#blog" class="back-btn">← Back to Blog</a>
+      <a href="free-book.html" class="free-book-cta">Get the Free Novella →</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Whitham Press, Inc.</div>
+    <div class="footer-copy">© 2026 Charles Whitham. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

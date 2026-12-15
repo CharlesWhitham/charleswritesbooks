@@ -277,7 +277,9 @@
         </div>
         <a href="blog-archive.html" class="blog-all-btn">View All Posts →</a>
       </div>
-      <div class="h-blog-grid">
+      <!-- SCHEDULED SWAP: the script below hides this block and shows the next one
+           from Sunday, December 20, 2026 at 12:00 AM Pacific (5:00 PM Japan time). -->
+      <div class="h-blog-grid" id="blogCurrent">
         <a href="blog-can-anyone-see-me.html" class="h-post big">
           <div class="h-post-meta">
             <span class="blog-featured-tag">Latest Post</span>
@@ -302,6 +304,39 @@
           </a>
         </div>
       </div>
+      <div class="h-blog-grid" id="blogScheduled" style="display:none">
+        <a href="blog-musician-to-author.html" class="h-post big">
+          <div class="h-post-meta">
+            <span class="blog-featured-tag">Latest Post</span>
+            <span class="blog-date">December 20, 2026</span>
+          </div>
+          <h3 class="h-post-title">From Musician to Author</h3>
+          <p class="h-post-excerpt">Half a life spent learning the language of music, an English student who told me to start writing, and a question for you: what are your dreams?</p>
+          <span class="blog-read-more">Read More →</span>
+        </a>
+        <div class="h-post-stack">
+          <a href="blog-can-anyone-see-me.html" class="h-post">
+            <div class="blog-date">December 6, 2026</div>
+            <h3 class="h-post-title">Can Anyone See Me?</h3>
+            <p class="h-post-excerpt">Sheffield is 75% off on Kindle from December 10 to 14, my honest sales numbers for the year, and a few ways you can help this Christmas.</p>
+            <span class="blog-read-more">Read More →</span>
+          </a>
+          <a href="blog-emotion-engine-launch.html" class="h-post">
+            <div class="blog-date">November 23, 2026</div>
+            <h3 class="h-post-title">The Emotion Engine Is Out</h3>
+            <p class="h-post-excerpt">The Kindle edition is live, a box of author copies arrives in Japan, six signed copies are already gone, and the paperback is two days away.</p>
+            <span class="blog-read-more">Read More →</span>
+          </a>
+        </div>
+      </div>
+      <script>
+        (function () {
+          if (Date.now() >= Date.parse('2026-12-20T08:00:00Z')) { // Dec 20, 12:00 AM PST
+            document.getElementById('blogCurrent').style.display = 'none';
+            document.getElementById('blogScheduled').style.display = '';
+          }
+        })();
+      </script>
     </div>
   </section>
 

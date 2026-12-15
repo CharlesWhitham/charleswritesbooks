@@ -74,7 +74,19 @@
     <div class="archive-inner">
       <div class="archive-list">
 
-        <a href="blog-can-anyone-see-me.html" class="archive-item">
+        <!-- SCHEDULED POST: hidden until Sunday, December 20, 2026 at 12:00 AM Pacific
+             (5:00 PM Japan time). The script at the bottom of this page shows it. -->
+        <a href="blog-musician-to-author.html" class="archive-item" id="scheduledPost" style="display:none">
+          <div class="archive-date">Dec 20, 2026</div>
+          <div>
+            <div class="archive-tag">Writing Life</div>
+            <div class="archive-item-title">From Musician to Author</div>
+            <p class="archive-excerpt">Half a life spent learning the language of music, an English student who told me to start writing, and a question for you: what are your dreams?</p>
+            <span class="archive-read">Read More →</span>
+          </div>
+        </a>
+
+        <a href="blog-can-anyone-see-me.html" class="archive-item" id="firstCurrentPost">
           <div class="archive-date">Dec 6, 2026</div>
           <div>
             <div class="archive-tag">Book News</div>
@@ -293,6 +305,17 @@
     <div class="footer-copy">© 2026 Charles Whitham. All rights reserved.</div>
     <a href="index.html" style="font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#9a9080'">← Back to Site</a>
   </footer>
+
+  <script>
+    (function () {
+      if (Date.now() >= Date.parse('2026-12-20T08:00:00Z')) { // Dec 20, 12:00 AM PST
+        document.getElementById('scheduledPost').style.display = '';
+      } else {
+        // Until then, keep the top border on the first visible post
+        document.getElementById('firstCurrentPost').style.borderTop = '1px solid var(--border)';
+      }
+    })();
+  </script>
 
 </body>
 </html>
