@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Get a free exclusive 6,700-word novella from Charles Whitham — never published anywhere else.">
-  <title>Free Novella — Charles Whitham</title>
+  <meta name="description" content="Get The Last Honest Lie, a free exclusive story from Charles Whitham, never published anywhere else.">
+  <title>Free Story — Charles Whitham</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
@@ -220,12 +220,10 @@
     }
 
     /* ---- FORM PANEL ---- */
-    .form-panel {
-      width: 100%;
-      max-width: 420px;
-      opacity: 0;
-      animation: fadeUp 0.7s ease 0.3s forwards;
-    }
+    .claim-wrap { width: 100%; max-width: 580px; }
+    .claim-row { display: flex; gap: 2rem; align-items: center; }
+    .claim-cover { width: 175px; flex-shrink: 0; box-shadow: 0 16px 48px rgba(0,0,0,0.7); }
+    .claim-body { flex: 1; }
 
     .form-panel-label {
       font-family: 'Rajdhani', sans-serif;
@@ -233,7 +231,7 @@
       letter-spacing: 0.4em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
     }
 
     .form-panel-title {
@@ -547,6 +545,8 @@
       .container { padding: 0 1.75rem; }
       .books-strip { padding: 3rem 0; }
       .books-strip-inner { padding: 0 1.75rem; }
+      .claim-row { flex-direction: column; align-items: flex-start; }
+      .claim-cover { width: 140px; }
     }
   </style>
   <!-- Umami Analytics -->
@@ -565,10 +565,10 @@
     <div class="hero-left">
       <div class="eyebrow">Whitham Press &nbsp;·&nbsp; Exclusive Offer &nbsp;·&nbsp; Free</div>
       <h1 class="hero-title">The Last<br><em>Honest Lie</em></h1>
-      <div class="hero-subtitle">A Complete Standalone Novella &nbsp;·&nbsp; 6,700 Words</div>
-      <p class="hero-desc">Never published anywhere else. Not on Amazon. Not on Goodreads. Only available to readers who join the community — and it's yours instantly, free.</p>
+      <div class="hero-subtitle">A Complete Standalone Story</div>
+      <p class="hero-desc">Never published anywhere else. Not on Amazon. Not on Goodreads. It's only available to readers who join the community, and it's yours instantly, free.</p>
       <div class="perks">
-        <div class="perk"><span class="perk-dot"></span>Full novella — not a short story or excerpt</div>
+        <div class="perk"><span class="perk-dot"></span>A complete story, not an excerpt</div>
         <div class="perk"><span class="perk-dot"></span>Delivered instantly as EPUB + PDF</div>
         <div class="perk"><span class="perk-dot"></span>Yours to keep forever</div>
         <div class="perk"><span class="perk-dot"></span>Updates on new releases &amp; projects</div>
@@ -580,11 +580,11 @@
     </div>
 
     <div class="hero-right">
-      <div style="width:100%;max-width:580px;">
-        <div style="display:flex;gap:2rem;align-items:center;">
-          <img src="images/TheLastHonestLIe.jpg" alt="The Last Honest Lie by Charles Whitham" style="width:175px;flex-shrink:0;box-shadow:0 16px 48px rgba(0,0,0,0.7);">
-          <div style="flex:1;">
-            <div class="form-panel-label" style="margin-bottom:0.75rem;">Claim Your Copy</div>
+      <div class="claim-wrap">
+        <div class="claim-row">
+          <img src="images/TheLastHonestLIe.jpg" alt="The Last Honest Lie by Charles Whitham" class="claim-cover">
+          <div class="claim-body">
+            <div class="form-panel-label">Claim Your Copy</div>
             <h2 class="form-panel-title">Get it free,<br>right now.</h2>
             <p class="form-panel-desc">Enter your email and I'll send it straight to your inbox. No wait, no cost.</p>
             <div class="ml-embedded-wrap">
@@ -604,18 +604,18 @@
       <div class="reviews-grid">
         <div class="review-card">
           <div class="review-stars">★★★★★</div>
-          <p class="review-text">Tatwitt is a modern fairytale. Beautiful. Loved it.</p>
-          <div class="review-source">Alma Mesa &nbsp;·&nbsp; Amazon Verified</div>
+          <p class="review-text">Tatwitt is a modern fairytale.</p>
+          <div class="review-source">Alma Mesa &nbsp;·&nbsp; Tatwitt</div>
         </div>
         <div class="review-card">
           <div class="review-stars">★★★★★</div>
-          <p class="review-text">Gripping from Hollywood to Las Vegas. Tatwitt is hauntingly beautiful.</p>
-          <div class="review-source">Jelly &nbsp;·&nbsp; Amazon Verified</div>
+          <p class="review-text">What an extraordinary story. Mysticism and magic weave through the storyline like background music.</p>
+          <div class="review-source">Jelly &nbsp;·&nbsp; Tatwitt</div>
         </div>
         <div class="review-card">
           <div class="review-stars">★★★★★</div>
-          <p class="review-text">Each chapter keeps you wanting to read more. Good sci-fi book.</p>
-          <div class="review-source">Tammy L. Odom &nbsp;·&nbsp; Amazon Verified</div>
+          <p class="review-text">Each chapter keeps you wanting to read more. Good sci-fi book</p>
+          <div class="review-source">Tammy L. Odom &nbsp;·&nbsp; Sheffield</div>
         </div>
       </div>
     </div>
@@ -645,7 +645,7 @@
         <div>
           <div class="book-strip-genre">Dark Fantasy &nbsp;·&nbsp; Folklore</div>
           <div class="book-strip-title">Tatwitt</div>
-          <p class="book-strip-desc">She wanted a child. She got a monster — and a miracle.</p>
+          <p class="book-strip-desc">She wanted a child. She got a monster, and a miracle.</p>
           <a href="https://www.amazon.com/dp/B0GTJ1D3FQ" class="book-strip-link" target="_blank" rel="noopener">Buy on Amazon →</a>
         </div>
       </div>
