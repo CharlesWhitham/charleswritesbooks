@@ -2184,3 +2184,9 @@ body.home::after {
   .w-signup-title { font-size: 40px; }
   .w-signup-text { font-size: 17px; }
 }
+
+/* ---- REVIEW BOOK COVERS ---- */
+.h-quote-book { display: flex; align-items: center; gap: 1.25rem; }
+.h-quote-cover { width: 64px; flex-shrink: 0; box-shadow: 0 10px 24px rgba(0,0,0,0.6); }
+.h-mini-with-cover { display: flex; align-items: flex-start; gap: 1.25rem; }
+.h-mini-cover { width: 48px; flex-shrink: 0; margin-top: 0.3rem; box-shadow: 0 8px 20px rgba(0,0,0,0.6); }
