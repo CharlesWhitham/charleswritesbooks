@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tatwitt — Charles Whitham</title>
+  <meta name="description" content="Tatwitt by Charles Whitham. A dark fantasy reimagining of the Norwegian folktale Tatterhood. She wanted a child. She got a monster, and a miracle.">
+  <meta property="og:type" content="book">
+  <meta property="og:url" content="https://charleswritesbooks.com/tatwitt.html">
+  <meta property="og:title" content="Tatwitt by Charles Whitham">
+  <meta property="og:description" content="She wanted a child. She got a monster, and a miracle. A modern reimagining of the Norwegian folktale Tatterhood.">
+  <meta property="og:image" content="https://charleswritesbooks.com/images/Norway%20scene.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://charleswritesbooks.com/images/Norway%20scene.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Tatwitt page only. Builds on the homepage "w-" and "h-" styles in style.css. */
+    body.tatwitt .w-hero {
+      background: #0d1214 url('images/Norway scene.jpg') center 40% / cover no-repeat;
+    }
+
+    /* The story: portrait + back cover copy */
+    .tw-story {
+      position: relative;
+      background: linear-gradient(120deg, #170f1d 0%, #241529 55%, #140c18 100%);
+      border-top: 1px solid var(--border-solid);
+      border-bottom: 1px solid var(--border-solid);
+    }
+    .tw-story-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: stretch; }
+    .tw-story-art { min-height: 640px; background: #120c14 url('images/Motorcycle_I.jpg') center 30% / cover no-repeat; }
+    .tw-story-body { padding: 5.5rem 4.5rem; display: flex; flex-direction: column; justify-content: center; }
+    .tw-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+    .tw-tagline em { color: var(--gold); }
+    .tw-copy p { font-size: 18px; color: #cfc2d2; line-height: 1.85; margin-bottom: 1.1rem; max-width: 600px; }
+    .tw-copy strong { color: var(--text); }
+    .tw-copy .tw-turn { font-style: italic; color: var(--gold-light); }
+    .tw-retelling {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      margin-top: 0.75rem;
+      max-width: 600px;
+    }
+
+    /* Scenes */
+    .tw-scenes { background: var(--dark); padding: 7rem 0; }
+    .tw-scene-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+    .tw-scene-grid .w-panel { aspect-ratio: auto; height: 540px; }
+    .tw-scene-wide { grid-column: span 2; }
+
+    /* The folktale */
+    .tw-tale { background: var(--dark-3); border-top: 1px solid var(--border); padding: 7rem 0; }
+    .tw-tale-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; align-items: center; }
+    .tw-tale-art img { width: 100%; display: block; border: 1px solid var(--border-solid); filter: sepia(0.25) brightness(0.92); }
+    .tw-tale-text p { font-size: 18px; color: #d0c8b8; line-height: 1.9; margin-bottom: 1.25rem; }
+    .tw-pull {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-style: italic;
+      line-height: 1.3;
+      color: var(--gold-light);
+      border-left: 2px solid var(--gold);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    /* Formats and buying */
+    .tw-buy { background: var(--dark-2); border-top: 1px solid var(--border); padding: 7rem 0; }
+    .tw-buy-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4.5rem; align-items: center; }
+    .tw-buy-art img { width: 100%; display: block; }
+    .tw-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: 2rem 0 2.5rem; }
+    .tw-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+    .tw-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+
+    /* Closing band */
+    .tw-close { position: relative; overflow: hidden; background: var(--dark); border-top: 1px solid var(--border); padding: 7rem 0; text-align: center; }
+    .tw-close-bg { position: absolute; inset: 0; background: url('images/Tatwitt_ebook_wd.jpg') center / cover no-repeat; opacity: 0.12; }
+    .tw-close::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.92) 100%); }
+    .tw-close .container { position: relative; z-index: 1; }
+    .tw-close-book { width: 190px; margin: 0 auto 2rem; display: block; }
+    .tw-close-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 2.25rem;
+    }
+    .tw-close-title em { color: var(--gold); }
+    .tw-close .tw-actions { justify-content: center; }
+
+    @media (max-width: 1024px) {
+      .tw-story-grid { grid-template-columns: minmax(0, 1fr); }
+      .tw-story-art { min-height: 560px; }
+      .tw-story-body { padding: 4rem 3rem; }
+      .tw-tale-grid, .tw-buy-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+      .tw-tale-art { max-width: 560px; }
+      .tw-scene-grid .w-panel { height: 440px; }
+    }
+    @media (max-width: 768px) {
+      body.tatwitt .w-hero { background-image: url('images/Norway scene.jpg'); background-position: 20% center; }
+      .tw-story-art { min-height: 460px; }
+      .tw-story-body { padding: 3rem 1.75rem 3.5rem; }
+      .tw-tagline { font-size: 34px; }
+      .tw-scenes, .tw-tale, .tw-buy, .tw-close { padding: 4.5rem 0; }
+      .tw-scene-grid { grid-template-columns: minmax(0, 1fr); }
+      .tw-scene-wide { grid-column: auto; }
+      .tw-scene-grid .w-panel { height: auto; aspect-ratio: 4 / 3; }
+      .tw-scene-grid .tw-scene-tall { aspect-ratio: 3 / 4; }
+      .tw-pull { font-size: 24px; }
+      .tw-close-title { font-size: 38px; }
+      .tw-close-book { width: 150px; }
+    }
+  </style>
+
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f56986d2-67fe-4632-ba61-cb0809628ed9"></script>
+</head>
+<body class="home tatwitt">
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Charles Whitham</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#books">Books</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#blog">Blog</a></li>
+        <li><a href="blog-archive.html">Archive</a></li>
+        <li><a href="index.html#interviews">Interviews</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#giveaway" class="nav-cta" data-umami-event="Nav: Free Book">Free Book</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="w-hero">
+    <div class="container">
+      <div class="w-hero-row">
+        <div>
+          <div class="w-eyebrow">Dark Fantasy &nbsp;·&nbsp; A Retelling of Tatterhood</div>
+          <h1 class="w-name">Tat<span>witt</span></h1>
+          <p class="w-hero-line">Some marks can't be covered up.</p>
+          <div class="w-hero-actions">
+            <a href="https://www.amazon.com/dp/B0GTJ1D3FQ" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Tatwitt: Hero Buy on Amazon">Buy on Amazon →</a>
+            <a href="signed-copies.html?book=tatwitt" class="w-circle" data-umami-event="Tatwitt: Hero Signed Copy">Signed Copy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- THE STORY -->
+  <section class="tw-story">
+    <div class="tw-story-grid">
+      <div class="tw-story-art" role="img" aria-label="Tatwitt, marked with tattoo-like birthmarks and a wooden spoon in her hair, working on her motorcycle"></div>
+      <div class="tw-story-body">
+        <div class="section-label">The Story</div>
+        <h2 class="tw-tagline">She wanted a child. She got a <em>monster</em>, and a miracle.</h2>
+        <div class="tw-copy">
+          <p>When Emily Hartley drinks both halves of an ancient fertility charm, her twin daughters arrive marked by the choice: <strong>Tania</strong>, flawless and adored, and <strong>Tatwitt</strong>, scarred and strange, seen by something that watches from just beyond the light.</p>
+          <p>While Tania collects admirers, Tatwitt learns the honesty of broken machines and the freedom of being invisible.</p>
+          <p class="tw-turn">But the thing that noticed her at birth has never looked away.</p>
+          <p>And when family secrets crack open, rituals, summonings, a stone that was never meant to break, she'll discover that running and riding aren't the same as escape.</p>
+        </div>
+        <div class="tw-retelling">A modern reimagining of the Norwegian folktale Tatterhood</div>
+        <div class="w-feature-price">Kindle <strong>$4.99</strong> &nbsp;·&nbsp; Paperback <strong>$13.99</strong> &nbsp;·&nbsp; Free with Kindle Unlimited</div>
+        <div class="w-feature-actions">
+          <a href="https://www.amazon.com/dp/B0GTJ1D3FQ" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Tatwitt: Story Buy on Amazon">Buy on Amazon →</a>
+          <a href="signed-copies.html?book=tatwitt" class="signup-more" data-umami-event="Tatwitt: Story Signed Copy">Signed Copy, $15 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENES -->
+  <section class="tw-scenes">
+    <div class="container">
+      <div class="w-center-head">
+        <div class="section-label">Tatwitt</div>
+        <h2 class="section-title">From Laurel Canyon to Las Vegas</h2>
+        <p>Folklore meets technology.</p>
+      </div>
+      <div class="tw-scene-grid">
+        <div class="w-panel tw-scene-wide">
+          <img src="images/tatwitt-sisters.png" alt="Two hooded figures on a dark street, one standing in a glowing circle with light cracking across her back, the other fading into the night">
+          <div class="w-panel-label"><span class="w-panel-num">I</span>Marked by the Choice</div>
+        </div>
+        <div class="w-panel tw-scene-tall">
+          <img src="images/tatwitt-goat.jpg" alt="A worn stuffed goat beside a burning candle and a spoon, with city lights below">
+          <div class="w-panel-label"><span class="w-panel-num">II</span>Carried</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE FOLKTALE -->
+  <section class="tw-tale">
+    <div class="container">
+      <div class="tw-tale-grid">
+        <div class="tw-tale-art">
+          <img src="images/high_res_tatterhood.jpg" alt="Woodcut illustration of Tatterhood riding a goat with a wooden spoon raised, her sister standing beside her near a castle">
+        </div>
+        <div class="tw-tale-text">
+          <div class="section-label">The Original Tale</div>
+          <h2 class="section-title">Before Tatwitt, There Was Tatterhood</h2>
+          <p>In Norwegian folklore, there's a tale about a princess named Tatterhood. She rides a goat. She carries a wooden spoon. She's ugly, loud, and utterly unbothered by what anyone thinks of her. While her beautiful sister weeps and waits to be rescued, Tatterhood charges into danger, beats back trolls, and generally refuses to behave like a princess is supposed to. She's not the prize. She's the hero. And she's weird.</p>
+          <p class="tw-pull">Tatwitt doesn't transform for anyone. She arrives as she is.</p>
+          <a href="blog-tatterhood-to-tatwitt.html" class="signup-more" data-umami-event="Tatwitt: Read Folktale Post">Why I Set a Norwegian Folktale in Las Vegas →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="h-reviews">
+    <div class="container">
+      <div class="h-reviews-grid">
+        <div>
+          <div class="section-label">Reader Response &nbsp;·&nbsp; From Amazon Reviews</div>
+          <div class="h-quote-mark">&ldquo;</div>
+          <p class="h-quote">What an extraordinary story. Mysticism and magic weave through the storyline like background music.</p>
+          <div class="h-stars">★★★★★</div>
+          <div class="h-quote-source">Jelly</div>
+        </div>
+        <div class="h-mini-list">
+          <div class="h-mini">
+            <div class="h-stars">★★★★★</div>
+            <p class="h-mini-text">Tatwitt is a character I find I resonate with. Her calm determination makes her story a good read.</p>
+            <div class="h-mini-source">L.M.</div>
+          </div>
+          <div class="h-mini">
+            <div class="h-stars">★★★★★</div>
+            <p class="h-mini-text">I am not sure what I expected but this was a true fable with a wisdom revealed.</p>
+            <div class="h-mini-source">Lori Mosier</div>
+          </div>
+          <div class="h-mini">
+            <div class="h-stars">★★★★★</div>
+            <p class="h-mini-text">Tatwitt is a modern fairytale.</p>
+            <div class="h-mini-source">Alma Mesa</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATS AND BUYING -->
+  <section class="tw-buy">
+    <div class="container">
+      <div class="tw-buy-grid">
+        <div class="tw-buy-art">
+          <img src="images/3d_mockup_2.jpg" alt="Tatwitt shown as a Kindle ebook, on a phone, and as a paperback">
+        </div>
+        <div>
+          <div class="section-label">Get Your Copy</div>
+          <h2 class="section-title">Kindle or Paperback</h2>
+          <div class="tw-facts">
+            <div>
+              <div class="fact-label">Kindle</div>
+              <div class="fact-value">$4.99, or free with Kindle Unlimited</div>
+            </div>
+            <div>
+              <div class="fact-label">Paperback</div>
+              <div class="fact-value">$13.99</div>
+            </div>
+            <div>
+              <div class="fact-label">Length</div>
+              <div class="fact-value">223 pages</div>
+            </div>
+            <div>
+              <div class="fact-label">Released</div>
+              <div class="fact-value">March 21, 2026</div>
+            </div>
+          </div>
+          <div class="tw-actions">
+            <a href="https://www.amazon.com/dp/B0GTJ1D3FQ" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Tatwitt: Formats Buy on Amazon">Buy on Amazon →</a>
+            <a href="signed-copies.html?book=tatwitt" class="btn-secondary" data-umami-event="Tatwitt: Formats Signed Copy">Signed Copy, $15</a>
+          </div>
+          <div class="tw-links">
+            <a href="press.html" class="signup-more" data-umami-event="Tatwitt: Press Kit">Press &amp; Booksellers →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="tw-close">
+    <div class="tw-close-bg"></div>
+    <div class="container">
+      <img src="images/3D_Tatwitt_BCKGRD.png" alt="Tatwitt book" class="tw-close-book">
+      <h2 class="tw-close-title">Some marks can't be <em>covered up.</em></h2>
+      <div class="tw-actions">
+        <a href="https://www.amazon.com/dp/B0GTJ1D3FQ" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Tatwitt: Closing Buy on Amazon">Buy on Amazon →</a>
+        <a href="index.html#books" class="signup-more" data-umami-event="Tatwitt: More Books">See All the Books →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-logo">Whitham Press, Inc.</div>
+        <div class="footer-copy">© 2026 Charles Whitham. All rights reserved.</div>
+      </div>
+      <nav class="social-links" aria-label="Social media links">
+        <a href="https://www.amazon.com/stores/Charles-Whitham/author/B0GG4XSCPX" target="_blank" rel="noopener">Amazon</a>
+        <a href="https://www.instagram.com/charleswritesbooks/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/charleswbooks" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="https://www.goodreads.com/author/show/24110984.Charles_Whitham" target="_blank" rel="noopener">Goodreads</a>
+        <a href="https://www.youtube.com/@CharlesWhitham-j4g" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
