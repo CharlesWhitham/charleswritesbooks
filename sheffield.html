@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sheffield — Charles Whitham</title>
+  <meta name="description" content="Sheffield by Charles Whitham. When fifteen-year-old Sheffield steps inside a chamber he was never supposed to touch, he doesn't just break the rules. He breaks reality.">
+  <meta property="og:type" content="book">
+  <meta property="og:url" content="https://charleswritesbooks.com/sheffield.html">
+  <meta property="og:title" content="Sheffield by Charles Whitham">
+  <meta property="og:description" content="He doesn't just break the rules. He breaks reality.">
+  <meta property="og:image" content="https://charleswritesbooks.com/images/cover_2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://charleswritesbooks.com/images/cover_2.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Rajdhani:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Sheffield page only. Builds on the homepage "w-" and "h-" styles in style.css. */
+    body.sheffield .w-hero {
+      background: #0b0d16 url('images/cover_2.jpg') center 35% / cover no-repeat;
+    }
+
+    /* The story: characters + opening of the back cover */
+    .sf-story {
+      background: linear-gradient(120deg, #0d1220 0%, #16203a 55%, #0b0f1b 100%);
+      border-top: 1px solid var(--border-solid);
+      border-bottom: 1px solid var(--border-solid);
+    }
+    .sf-story-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: stretch; }
+    .sf-story-art { min-height: 640px; background: #0b0f1b url('images/characters.jpg') center 25% / cover no-repeat; }
+    .sf-story-body { padding: 5.5rem 4.5rem; display: flex; flex-direction: column; justify-content: center; }
+    .sf-lead {
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.6;
+      max-width: 600px;
+      margin-bottom: 1.25rem;
+    }
+    .sf-turn {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+    .sf-turn em { color: var(--gold); }
+    .sf-copy p { font-size: 18px; color: #c3cbe0; line-height: 1.85; margin-bottom: 1.1rem; max-width: 600px; }
+
+    /* The prison band */
+    .sf-prison { background: var(--dark); padding: 7rem 0; }
+    .sf-prison-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 5rem; align-items: center; }
+    .sf-lines p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-style: italic;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 1.75rem;
+    }
+    .sf-lines p:last-child { margin-bottom: 0; }
+    .sf-home {
+      border-top: 1px solid var(--border);
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+    }
+    .sf-home p { font-size: 20px; font-style: italic; font-weight: 600; color: var(--gold-light); line-height: 1.6; }
+    .sf-prison-art .w-panel { aspect-ratio: 3 / 4; }
+
+    /* Behind the book */
+    .sf-behind { background: var(--dark-3); border-top: 1px solid var(--border); padding: 7rem 0; }
+    .sf-behind-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+    .sf-post {
+      display: block;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--dark-2);
+      padding: 2.5rem;
+      transition: border-color 0.2s;
+    }
+    .sf-post:hover { border-color: var(--border-solid); }
+    .sf-post:hover .sf-post-title { color: var(--gold); }
+    .sf-post-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      transition: color 0.2s;
+    }
+    .sf-post p { font-size: 17px; font-style: italic; color: var(--text-muted); line-height: 1.75; margin-bottom: 1.25rem; }
+
+    /* Formats and buying */
+    .sf-buy { background: var(--dark-2); border-top: 1px solid var(--border); padding: 7rem 0; }
+    .sf-buy-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4.5rem; align-items: center; }
+    .sf-buy-art img { width: 100%; display: block; }
+    .sf-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: 2rem 0 2.5rem; }
+    .sf-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+
+    /* Closing band */
+    .sf-close { position: relative; overflow: hidden; background: var(--dark); border-top: 1px solid var(--border); padding: 7rem 0; text-align: center; }
+    .sf-close-bg { position: absolute; inset: 0; background: url('images/Gig_Preview_Paperback_time_studio.jpg') center / cover no-repeat; opacity: 0.14; }
+    .sf-close::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.92) 100%); }
+    .sf-close .container { position: relative; z-index: 1; }
+    .sf-close-book { width: 190px; margin: 0 auto 2rem; display: block; }
+    .sf-close-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 2.25rem;
+    }
+    .sf-close-title em { color: var(--gold); }
+    .sf-close .sf-actions { justify-content: center; }
+
+    @media (max-width: 1024px) {
+      .sf-story-grid { grid-template-columns: minmax(0, 1fr); }
+      .sf-story-art { min-height: 560px; }
+      .sf-story-body { padding: 4rem 3rem; }
+      .sf-prison-grid, .sf-buy-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+      .sf-prison-art { max-width: 460px; }
+    }
+    @media (max-width: 768px) {
+      body.sheffield .w-hero { background-image: url('images/cover_2.jpg'); background-position: 45% center; }
+      .sf-story-art { min-height: 480px; }
+      .sf-story-body { padding: 3rem 1.75rem 3.5rem; }
+      .sf-lead { font-size: 19px; }
+      .sf-turn { font-size: 42px; }
+      .sf-prison, .sf-behind, .sf-buy, .sf-close { padding: 4.5rem 0; }
+      .sf-lines p { font-size: 26px; }
+      .sf-behind-grid { grid-template-columns: minmax(0, 1fr); }
+      .sf-post { padding: 2rem 1.75rem; }
+      .sf-close-title { font-size: 38px; }
+      .sf-close-book { width: 150px; }
+    }
+  </style>
+
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f56986d2-67fe-4632-ba61-cb0809628ed9"></script>
+</head>
+<body class="home sheffield">
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Charles Whitham</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-books"><a href="index.html#books">Books</a>
+          <ul class="nav-sub">
+            <li><a href="index.html#new">The Emotion Engine</a></li>
+            <li><a href="tatwitt.html">Tatwitt</a></li>
+            <li><a href="sheffield.html">Sheffield</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#blog">Blog</a></li>
+        <li><a href="blog-archive.html">Archive</a></li>
+        <li><a href="index.html#interviews">Interviews</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#giveaway" class="nav-cta" data-umami-event="Nav: Free Book">Free Book</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="w-hero">
+    <div class="container">
+      <div class="w-hero-row">
+        <div>
+          <div class="w-eyebrow">Science Fiction &nbsp;·&nbsp; YA &nbsp;·&nbsp; Second Edition</div>
+          <h1 class="w-name">Sheffield</h1>
+          <p class="w-hero-line">He doesn't just break the rules. He breaks reality.</p>
+          <div class="w-hero-actions">
+            <a href="https://www.amazon.com/dp/B0GG57W6WP" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Sheffield: Hero Buy on Amazon">Buy on Amazon →</a>
+            <a href="signed-copies.html?book=sheffield" class="w-circle" data-umami-event="Sheffield: Hero Signed Copy">Signed Copy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- THE STORY -->
+  <section class="sf-story">
+    <div class="sf-story-grid">
+      <div class="sf-story-art" role="img" aria-label="Four young people split between two worlds, a dark high-tech lab on one side and a green forest on the other"></div>
+      <div class="sf-story-body">
+        <div class="section-label">The Story</div>
+        <p class="sf-lead">When fifteen-year-old Sheffield sneaks into his father's lab and steps inside a chamber he was never supposed to touch, he doesn't just break the rules.</p>
+        <h2 class="sf-turn">He breaks <em>reality.</em></h2>
+        <div class="sf-copy">
+          <p>Pulled across the boundary between worlds, <em>Sheffield</em> finds himself stranded in a future he was never meant to see, a world where nature has been almost entirely erased, where time travel is regulated like a controlled substance, and where a death cult called T.I.M.E. once brought civilization to the edge of extinction.</p>
+        </div>
+        <div class="w-feature-price">Kindle <strong>$3.99</strong> &nbsp;·&nbsp; Paperback <strong>$12.99</strong> &nbsp;·&nbsp; Free with Kindle Unlimited</div>
+        <div class="w-feature-actions">
+          <a href="https://www.amazon.com/dp/B0GG57W6WP" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Sheffield: Story Buy on Amazon">Buy on Amazon →</a>
+          <a href="signed-copies.html?book=sheffield" class="signup-more" data-umami-event="Sheffield: Story Signed Copy">Signed Copy, $15 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PRISON -->
+  <section class="sf-prison">
+    <div class="container">
+      <div class="sf-prison-grid">
+        <div>
+          <div class="section-label">Two Days</div>
+          <div class="sf-lines">
+            <p>The man who looks exactly like his father is a stranger.</p>
+            <p>The girl in the lab is hiding something dangerous.</p>
+            <p>And somewhere in a prison built outside of time, the man who started it all is still watching.</p>
+          </div>
+          <div class="sf-home">
+            <p>Back in Sheffield's own world, someone is living his life. He has two days to find his way home. If he can.</p>
+          </div>
+        </div>
+        <div class="sf-prison-art">
+          <div class="w-panel">
+            <img src="images/Father_Tim_no_text.jpg" alt="A long-haired figure in silhouette behind prison bars, framed by the curves of an hourglass">
+            <div class="w-panel-label">Outside of Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="h-reviews">
+    <div class="container">
+      <div class="h-reviews-grid">
+        <div>
+          <div class="section-label">Reader Response &nbsp;·&nbsp; From Amazon Reviews</div>
+          <div class="h-quote-mark">&ldquo;</div>
+          <p class="h-quote">A real page turner, and a book that belongs in any collection. Highly recommended!</p>
+          <div class="h-stars">★★★★★</div>
+          <div class="h-quote-source">Yeouido Pirate</div>
+        </div>
+        <div class="h-mini-list">
+          <div class="h-mini">
+            <div class="h-stars">★★★★★</div>
+            <p class="h-mini-text">I could hardly put the book down. I just wanted to keep reading.</p>
+            <div class="h-mini-source">Charles E. Lee</div>
+          </div>
+          <div class="h-mini">
+            <div class="h-stars">★★★★★</div>
+            <p class="h-mini-text">Each chapter keeps you wanting to read more. Good sci-fi book</p>
+            <div class="h-mini-source">Tammy L. Odom</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEHIND THE BOOK -->
+  <section class="sf-behind">
+    <div class="container">
+      <div class="section-label">From the Blog</div>
+      <h2 class="section-title">Behind the Book</h2>
+      <div class="sf-behind-grid">
+        <a href="blog-sheffield-is-born.html" class="sf-post" data-umami-event="Sheffield: Read Sheffield Is Born">
+          <h3 class="sf-post-title">A Sheffield Is Born</h3>
+          <p>Before the website, the signings, and the third novel, there was just a boy walking in the woods.</p>
+          <span class="blog-read-more">Read the Post →</span>
+        </a>
+        <a href="blog-sheffield-cover-change.html" class="sf-post" data-umami-event="Sheffield: Read Cover Change">
+          <h3 class="sf-post-title">Why I Changed the Sheffield Cover (Five Times)</h3>
+          <p>After five covers and two years, Sheffield finally has the cover it deserves.</p>
+          <span class="blog-read-more">Read the Post →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATS AND BUYING -->
+  <section class="sf-buy">
+    <div class="container">
+      <div class="sf-buy-grid">
+        <div class="sf-buy-art">
+          <img src="images/3d_1.jpg" alt="Sheffield shown as an ebook on a tablet beside a coffee cup">
+        </div>
+        <div>
+          <div class="section-label">Get Your Copy</div>
+          <h2 class="section-title">Kindle or Paperback</h2>
+          <div class="sf-facts">
+            <div>
+              <div class="fact-label">Kindle</div>
+              <div class="fact-value">$3.99, or free with Kindle Unlimited</div>
+            </div>
+            <div>
+              <div class="fact-label">Paperback</div>
+              <div class="fact-value">$12.99</div>
+            </div>
+            <div>
+              <div class="fact-label">Length</div>
+              <div class="fact-value">188 pages</div>
+            </div>
+            <div>
+              <div class="fact-label">Edition</div>
+              <div class="fact-value">Second edition, April 2026</div>
+            </div>
+          </div>
+          <div class="sf-actions">
+            <a href="https://www.amazon.com/dp/B0GG57W6WP" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Sheffield: Formats Buy on Amazon">Buy on Amazon →</a>
+            <a href="signed-copies.html?book=sheffield" class="btn-secondary" data-umami-event="Sheffield: Formats Signed Copy">Signed Copy, $15</a>
+          </div>
+          <a href="press.html" class="signup-more" data-umami-event="Sheffield: Press Kit">Press &amp; Booksellers →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="sf-close">
+    <div class="sf-close-bg"></div>
+    <div class="container">
+      <img src="images/3D_Sheffield_BCKGRD.png" alt="Sheffield book" class="sf-close-book">
+      <h2 class="sf-close-title">He has two days to find his way <em>home.</em></h2>
+      <div class="sf-actions">
+        <a href="https://www.amazon.com/dp/B0GG57W6WP" class="btn-primary" target="_blank" rel="noopener" data-umami-event="Sheffield: Closing Buy on Amazon">Buy on Amazon →</a>
+        <a href="index.html#books" class="signup-more" data-umami-event="Sheffield: More Books">See All the Books →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-logo">Whitham Press, Inc.</div>
+        <div class="footer-copy">© 2026 Charles Whitham. All rights reserved.</div>
+      </div>
+      <nav class="social-links" aria-label="Social media links">
+        <a href="https://www.amazon.com/stores/Charles-Whitham/author/B0GG4XSCPX" target="_blank" rel="noopener">Amazon</a>
+        <a href="https://www.instagram.com/charleswritesbooks/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/charleswbooks" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="https://www.goodreads.com/author/show/24110984.Charles_Whitham" target="_blank" rel="noopener">Goodreads</a>
+        <a href="https://www.youtube.com/@CharlesWhitham-j4g" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
