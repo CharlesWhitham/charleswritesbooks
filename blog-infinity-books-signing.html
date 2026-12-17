@@ -34,38 +34,6 @@
     }
 
     /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(17,17,17,0.96);
-      border-bottom: 1px solid var(--border);
-      padding: 0 2rem;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-logo {
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold);
-      text-decoration: none;
-    }
-    .nav-back {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-back:hover { color: var(--gold); }
 
     /* ARTICLE LAYOUT */
     .article-wrap {
@@ -228,14 +196,32 @@
       .article-footer { flex-direction: column; }
     }
   </style>
+  <link rel="stylesheet" href="nav.css">
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f56986d2-67fe-4632-ba61-cb0809628ed9"></script>
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="nav-logo">Charles Whitham</a>
-    <a href="index.html#blog" class="nav-back">← Back to Blog</a>
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Charles Whitham</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-books"><a href="index.html#books">Books</a>
+          <ul class="nav-sub">
+            <li><a href="index.html#new">The Emotion Engine</a></li>
+            <li><a href="tatwitt.html">Tatwitt</a></li>
+            <li><a href="sheffield.html">Sheffield</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#blog">Blog</a></li>
+        <li><a href="blog-archive.html">Archive</a></li>
+        <li><a href="index.html#interviews">Interviews</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#giveaway" class="nav-cta" data-umami-event="Nav: Free Book">Free Book</a></li>
+      </ul>
+    </div>
   </nav>
 
   <div class="article-wrap">
@@ -386,5 +372,6 @@
 
   </div>
 
+  <script src="script.js"></script>
 </body>
 </html>
